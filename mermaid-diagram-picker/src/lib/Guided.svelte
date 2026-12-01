@@ -48,7 +48,7 @@
     <div class="foot">
       <button type="button" class="ghost" disabled={ui.step === 0} onclick={() => ui.step--}>Back</button>
       <button type="button" class="ghost" onclick={() => ui.step++}>{ui.sel[f.key].length ? "Next" : "Skip"}</button>
-      <span class="sp"></span>
+      <span class="flex-1"></span>
       <button type="button" class="solid" onclick={() => (ui.step = steps.length)}>See {matches.length} result{matches.length === 1 ? "" : "s"}</button>
     </div>
   {:else}
@@ -64,7 +64,7 @@
     {#if shortlist.length > 12}<p class="more">{shortlist.length - 12} more are lit in the grid.</p>{/if}
     <div class="foot">
       <button type="button" class="ghost" onclick={() => (ui.step = 0)}>Change answers</button>
-      <span class="sp"></span>
+      <span class="flex-1"></span>
       <button type="button" class="solid" onclick={refine}>Refine with 6 more questions</button>
     </div>
   {/if}
@@ -174,9 +174,6 @@
     gap: 8px;
     align-items: center;
     margin-top: 14px;
-  }
-  .sp {
-    flex: 1;
   }
   .ghost,
   .solid {

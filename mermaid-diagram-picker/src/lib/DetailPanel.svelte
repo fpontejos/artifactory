@@ -1,11 +1,15 @@
 <script lang="ts">
-  import { FACETS, TYPES, DOC_BASE, valuesOf, type DiagramType, type FacetKey } from "./types";
+  import { TYPES, DOC_BASE } from "./types";
   import Badge from "./Badge.svelte";
+  import FitTable from "./FitTable.svelte";
+  import CompareTable from "./CompareTable.svelte";
   import Glyph from "./Glyph.svelte";
   import Preview from "./Preview.svelte";
   import { ui, select, type Scored } from "./state.svelte";
 
-  let { t, s, order }: { t: DiagramType; s: Scored; order: string[] } = $props();
+  let { s, order }: { s: Scored; order: string[] } = $props();
+
+  const t = $derived(s.t);
 
   let copied = $state("");
   let panel: HTMLElement | undefined = $state();
@@ -16,45 +20,6 @@
   const prev = $derived(idx > 0 ? order[idx - 1] : null);
   const next = $derived(idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null);
   const nameOf = (id: string) => TYPES.find((x) => x.id === id)?.name ?? id;
-
-  const answered = $derived(FACETS.filter((f) => ui.sel[f.key].length));
-  const related = $derived(TYPES.filter((x) => x.id !== t.id && x.family.some((fam) => t.family.includes(fam))));
-  const ROWS: { label: string; key: FacetKey; i: number }[] = [
-    { label: "Subject", key: "subject", i: 0 },
-    { label: "Purpose", key: "purpose", i: 1 },
-    { label: "Notation", key: "lineage", i: 2 },
-    { label: "Visual form", key: "form", i: 3 },
-    { label: "Layout control", key: "layout", i: 4 },
-    { label: "Element typing", key: "typing", i: 5 },
-    { label: "Directionality", key: "direction", i: 6 },
-    { label: "Nesting", key: "nesting", i: 7 },
-    { label: "Quantitative", key: "quant", i: 8 },
-    { label: "Syntax family", key: "syntax", i: 9 },
-    { label: "Status", key: "status", i: -1 },
-  ];
-  const cell = (x: DiagramType, i: number) => (i < 0 ? x.statusNote : x.raw[i]);
-  const same = (a: DiagramType, b: DiagramType, k: FacetKey) => {
-    const va = [...valuesOf(a, k)].sort().join("|");
-    const vb = [...valuesOf(b, k)].sort().join("|");
-    return va === vb;
-  };
-  const cols = $derived([t, ...related]);
-  // For a cell whose facet value matches the selected type: only the wording that adds something,
-  // such as "(handoffs)" in "Behavior (handoffs)"; empty when nothing extra.
-  function clarify(x: DiagramType, r: { key: FacetKey; i: number }): string {
-    const raw = cell(x, r.i).trim();
-    const ref = cell(t, r.i).trim();
-    if (raw === ref) return "";
-    const paren = raw.match(/\([^)]*\)/);
-    if (paren && !ref.includes(paren[0])) return paren[0];
-    const base = valuesOf(x, r.key)[0] ?? "";
-    if (base && raw.toLowerCase().startsWith(base.toLowerCase())) {
-      const rest = raw.slice(base.length).replace(/^[\s;,:+-]+/, "").trim();
-      if (rest && !ref.toLowerCase().includes(rest.toLowerCase())) return rest;
-    }
-    return "";
-  }
-  const diffCount = (x: DiagramType) => ROWS.filter((r) => !same(t, x, r.key)).length;
 
   type Tab = "preview" | "source" | "details";
   const TABS: { id: Tab; label: string }[] = [
@@ -104,7 +69,7 @@
       <button type="button" class="ib" disabled={!prev} onclick={() => prev && select(prev)} aria-label={prev ? `Previous: ${nameOf(prev)}` : "No previous type"}>←</button>
       <span class="pos">{idx + 1} of {order.length}</span>
       <button type="button" class="ib" disabled={!next} onclick={() => next && select(next)} aria-label={next ? `Next: ${nameOf(next)}` : "No next type"}>→</button>
-      <span class="sp"></span>
+      <span class="flex-1"></span>
       <button type="button" class="ib close" onclick={() => select(null)} aria-label="Close details">✕</button>
     </div>
     <div class="title">
@@ -129,7 +94,7 @@
         {x.label}{#if x.id === "source" && edited}<span class="dot" aria-label="edited"></span>{/if}
       </button>
     {/each}
-    <span class="sp"></span>
+    <span class="flex-1"></span>
     <button type="button" class="copy" onclick={() => copy(code, "src")}>{copied === "src" ? "Copied" : "Copy source"}</button>
   </div>
 
@@ -140,7 +105,7 @@
     </div>
   {:else if tab === "source"}
     <div class="pane" id="pane-source" role="tabpanel" aria-labelledby="tab-source">
-      <label for="src" class="sr">Mermaid source for {t.name}</label>
+      <label for="src" class="sr-only">Mermaid source for {t.name}</label>
       <textarea id="src" spellcheck="false" value={code} oninput={(e) => (ui.edits[t.id] = e.currentTarget.value)}></textarea>
       <p class="note">
         Edits show in the Preview tab. Wrap the source in a <code>```mermaid</code> fence for Markdown.
@@ -149,62 +114,8 @@
     </div>
   {:else}
     <div class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details">
-      {#if answered.length}
-        <h3>{s.level === 0 ? "Fits every answer" : `Differs on ${s.m.length} answer${s.m.length > 1 ? "s" : ""}`}</h3>
-        <div class="scroll">
-          <table class="fit">
-            <thead><tr><th>Question</th><th>You chose</th><th>{t.name}</th></tr></thead>
-            <tbody>
-              {#each answered as f (f.key)}
-                {@const ok = !s.m.includes(f.key)}
-                <tr class:bad={!ok}>
-                  <td>{f.label}</td>
-                  <td>{ui.sel[f.key].join(", ")}</td>
-                  <td><span class="mark" aria-label={ok ? "matches" : "differs"}>{ok ? "✓" : "✕"}</span> {valuesOf(t, f.key).join(", ")}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      {/if}
-
-      <h3 class="cmph">Facets, compared with the {t.family.join(" and ")} family</h3>
-      <p class="note top"><i class="sw same"></i>same as {t.name}, with any added detail <i class="sw diff"></i>differs. Click a column name to open that type.</p>
-      <div class="scroll cmpwrap">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <th class="rowh" scope="col">Facet</th>
-              {#each cols as x, ci (x.id)}
-                <th scope="col" class:self={ci === 0}>
-                  {#if ci === 0}
-                    <span class="cn"><Glyph form={x.f.form[0]} size={18} />{x.name}</span>
-                    <span class="dc">selected</span>
-                  {:else}
-                    <button type="button" class="cn" onclick={() => select(x.id)}><Glyph form={x.f.form[0]} size={18} />{x.name}</button>
-                    <span class="dc">{diffCount(x)} of {ROWS.length} differ</span>
-                  {/if}
-                </th>
-              {/each}
-            </tr>
-          </thead>
-          <tbody>
-            {#each ROWS as r (r.key)}
-              <tr>
-                <th class="rowh" scope="row">{r.label}</th>
-                {#each cols as x, ci (x.id)}
-                  {@const diff = ci > 0 && !same(t, x, r.key)}
-                  {#if ci === 0 || diff}
-                    <td class:self={ci === 0} class:diff>{cell(x, r.i)}</td>
-                  {:else}
-                    <td class="same" title="Same as {t.name}: {cell(x, r.i)}"><span class="sr">Same as {t.name}</span>{clarify(x, r)}</td>
-                  {/if}
-                {/each}
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
+      <FitTable {s} />
+      <CompareTable {t} />
     </div>
   {/if}
 
@@ -242,9 +153,6 @@
     font-variant-numeric: tabular-nums;
     min-width: 5em;
     text-align: center;
-  }
-  .sp {
-    flex: 1;
   }
   .ib {
     width: 40px;
@@ -354,134 +262,10 @@
   .pane textarea {
     min-height: 360px;
   }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .cmph {
-    margin-top: 18px;
-  }
-  .pane > h3:first-child {
-    margin-top: 0;
-  }
-  .note.top {
-    margin: -4px 0 8px;
-  }
-  .cmpwrap {
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-  .cmp {
-    width: max-content;
-    min-width: 100%;
-    font-size: 14px;
-  }
-  .cmp th,
-  .cmp td {
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--line);
-    max-width: 15em;
-    min-width: 9em;
-    vertical-align: top;
-  }
-  .cmp tbody tr:last-child th,
-  .cmp tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  .cmp .rowh {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background: var(--bg);
-    color: var(--muted);
-    font-weight: 600;
-    min-width: 8em;
-    border-right: 1px solid var(--line);
-  }
-  .cmp thead th {
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 14px;
-  }
-  .cmp .self {
-    background: var(--panel);
-  }
-  .cmp thead th.self {
-    background: var(--panel);
-  }
-  .cmp .cn {
-    --glyph-fill: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font: inherit;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .cmp button.cn {
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-underline-offset: 3px;
-    text-align: left;
-  }
-  .cmp button.cn:hover {
-    text-decoration-color: var(--accent);
-  }
-  .dc {
-    display: block;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .cmp td.same {
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .sw {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-    vertical-align: -1px;
-    margin: 0 4px 0 0;
-  }
-  .sw.same {
-    background: var(--panel);
-    border: 1px solid var(--line-strong);
-  }
-  .sw.diff {
-    background: var(--sel-bg);
-    border: 1px solid var(--accent);
-    margin-left: 10px;
-  }
-  .cmp td.diff {
-    background: var(--sel-bg);
-    color: var(--sel-ink);
-  }
-  h3 {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0 0 8px;
-  }
   .link {
-    background: none;
-    border: 0;
     padding: 4px 0;
-    font: inherit;
     font-size: 14px;
-    color: var(--ink);
-    text-decoration: underline;
     text-underline-offset: 3px;
-    cursor: pointer;
   }
   .copy {
     min-height: 36px;
@@ -513,7 +297,6 @@
     overflow: auto;
     display: block;
   }
-  .note,
   .srcnote {
     font-size: 13px;
     color: var(--muted);
@@ -528,36 +311,6 @@
   .srcnote a {
     color: var(--ink);
     overflow-wrap: anywhere;
-  }
-  .scroll {
-    overflow-x: auto;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-  th,
-  td {
-    text-align: left;
-    vertical-align: top;
-    padding: 6px 10px 6px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  thead th {
-    font-weight: 600;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .fit .mark {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .fit tr.bad .mark {
-    color: var(--accent);
-  }
-  .fit tr.bad td:last-child {
-    font-weight: 600;
   }
   @media (max-width: 699px) {
     .ph {

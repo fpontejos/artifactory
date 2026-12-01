@@ -56,6 +56,8 @@ export const TYPES: DiagramType[] = types.map((t) => ({
   f: t.facets, status: t.status, statusNote: t.statusNote, raw: t.raw, code: t.example, doc: t.doc,
 }));
 
+export const RAW_ORDER = data.rawOrder as FacetKey[];
+
 export const TAGS: Record<string, string> = Object.fromEntries(types.map((t) => [t.id, t.tags]));
 
 export function valuesOf(t: DiagramType, key: FacetKey): string[] {

@@ -36,15 +36,6 @@
     margin: 0 0 14px;
     color: var(--muted);
   }
-  .link {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    color: var(--ink);
-    text-decoration: underline;
-    cursor: pointer;
-  }
   .fams {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));

@@ -56,15 +56,9 @@
     color: var(--accent-ink);
   }
   .link {
-    background: none;
-    border: 0;
     padding: 4px 2px;
     min-height: 34px;
-    font: inherit;
     font-size: 14px;
-    color: var(--ink);
-    text-decoration: underline;
     text-underline-offset: 3px;
-    cursor: pointer;
   }
 </style>

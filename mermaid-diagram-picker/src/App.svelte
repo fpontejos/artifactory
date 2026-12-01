@@ -61,7 +61,7 @@
     </main>
     {#if current}
       <div class="dcol">
-        <DetailPanel t={current.t} s={current} {order} />
+        <DetailPanel s={current} {order} />
       </div>
     {/if}
   </div>
