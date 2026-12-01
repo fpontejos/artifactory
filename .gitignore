@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Packaged skill archive (build output)
+*.skill
+
+# Dependencies and build output from trying the template locally
+node_modules/
+dist/
+
+# Editor and local Claude settings
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Logs and env files
+*.log
+.env
+.env.*
