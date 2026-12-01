@@ -143,6 +143,3 @@ export function select(id: string | null) {
   ui.selected = id;
   history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
 }
-
-export const facetLabel = (k: FacetKey) => FACETS.find((f) => f.key === k)?.label ?? k;
-export const statusClass = (s: string) => (s === "Stable" ? "st" : s === "Beta" ? "bt" : "pl");

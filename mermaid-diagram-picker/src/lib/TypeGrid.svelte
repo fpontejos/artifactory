@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { FAMILIES } from "./types";
+  import { FAMILIES, facetLabel } from "./types";
   import Glyph from "./Glyph.svelte";
-  import { ui, select, clearAll, facetLabel, statusClass, type Scored } from "./state.svelte";
+  import Badge from "./Badge.svelte";
+  import { ui, select, clearAll, type Scored } from "./state.svelte";
 
   let { scored, matches, compact = false }: { scored: Scored[]; matches: number; compact?: boolean } = $props();
 </script>
@@ -20,7 +21,7 @@
             <button type="button" class="tile lv{s.level}" class:cur={ui.selected === s.t.id} aria-pressed={ui.selected === s.t.id} onclick={() => select(ui.selected === s.t.id ? null : s.t.id)}>
               <Glyph form={s.t.f.form[0]} size={24} />
               <span class="tn">{s.t.name}</span>
-              {#if s.t.status !== "Stable"}<span class="badge {statusClass(s.t.status)}">{s.t.status === "Beta" ? "beta" : "plugin"}</span>{/if}
+              <Badge status={s.t.status} size="md" />
               {#if s.level === 1 && !compact}<span class="miss">differs on {facetLabel(s.m[0]).toLowerCase()}</span>{/if}
             </button>
           {/each}
@@ -135,20 +136,5 @@
   }
   .tile.cur .miss {
     color: inherit;
-  }
-  .badge {
-    font-size: 13px;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-  .badge.bt {
-    background: var(--beta);
-    color: var(--beta-ink);
-  }
-  .badge.pl {
-    background: var(--plum);
-    color: var(--plum-ink);
   }
 </style>

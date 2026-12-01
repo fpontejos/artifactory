@@ -1,8 +1,9 @@
 <script lang="ts">
   import { FACETS, TYPES, DOC_BASE, valuesOf, type DiagramType, type FacetKey } from "./types";
+  import Badge from "./Badge.svelte";
   import Glyph from "./Glyph.svelte";
   import Preview from "./Preview.svelte";
-  import { ui, select, statusClass, type Scored } from "./state.svelte";
+  import { ui, select, type Scored } from "./state.svelte";
 
   let { t, s, order }: { t: DiagramType; s: Scored; order: string[] } = $props();
 
@@ -114,8 +115,8 @@
       </div>
     </div>
     <div class="tags">
-      <span class="badge {statusClass(t.status)}">{t.statusNote}</span>
-      {#each t.family as fam (fam)}<span class="badge fam">{fam}</span>{/each}
+      <Badge status={t.status} label={t.statusNote} size="lg" />
+      {#each t.family as fam (fam)}<Badge label={fam} size="lg" />{/each}
     </div>
     <div class="kwrow">
       <code>{t.keyword}</code>
@@ -305,25 +306,6 @@
     font-family: var(--face-mono);
     font-size: 14px;
     overflow-wrap: anywhere;
-  }
-  .badge {
-    font-size: 13px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 3px;
-  }
-  .badge.bt {
-    background: var(--beta);
-    color: var(--beta-ink);
-  }
-  .badge.pl {
-    background: var(--plum);
-    color: var(--plum-ink);
-  }
-  .badge.st,
-  .badge.fam {
-    background: var(--panel);
-    color: var(--ink);
   }
   .tabs {
     display: flex;

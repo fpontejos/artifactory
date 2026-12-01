@@ -1,7 +1,8 @@
 <script lang="ts">
   import { TYPES } from "./types";
   import Glyph from "./Glyph.svelte";
-  import { ui, words, relevance, misses, select, statusClass } from "./state.svelte";
+  import Badge from "./Badge.svelte";
+  import { ui, words, relevance, misses, select } from "./state.svelte";
 
   const EXAMPLES = ["database schema", "login API calls", "release schedule", "root cause of an outage", "cloud infrastructure", "folder structure", "budget breakdown", "order status lifecycle"];
 
@@ -31,7 +32,7 @@
         <li>
           <button type="button" class:top={i === 0} onclick={() => select(h.t.id)}>
             <Glyph form={h.t.f.form[0]} size={22} />
-            <span class="nm">{h.t.name}{#if h.t.status !== "Stable"}<span class="badge {statusClass(h.t.status)}">{h.t.status === "Beta" ? "beta" : "plugin"}</span>{/if}</span>
+            <span class="nm">{h.t.name}<Badge status={h.t.status} size="sm" /></span>
             <span class="us">{h.t.use}{#if !h.fits}<em> · differs from your answers</em>{/if}</span>
           </button>
         </li>
@@ -131,19 +132,5 @@
     margin: 0;
     font-size: 14px;
     color: var(--muted);
-  }
-  .badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 0 6px;
-    border-radius: 3px;
-  }
-  .badge.bt {
-    background: var(--beta);
-    color: var(--beta-ink);
-  }
-  .badge.pl {
-    background: var(--plum);
-    color: var(--plum-ink);
   }
 </style>

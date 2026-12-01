@@ -61,3 +61,6 @@ export const TAGS: Record<string, string> = Object.fromEntries(types.map((t) => 
 export function valuesOf(t: DiagramType, key: FacetKey): string[] {
   return key === "status" ? [t.status] : t.f[key];
 }
+
+export const facetLabel = (k: FacetKey) => FACETS.find((f) => f.key === k)?.label ?? k;
+export const statusClass = (s: string) => (s === "Stable" ? "st" : s === "Beta" ? "bt" : "pl");

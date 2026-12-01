@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { FACETS, VALUE_HINTS } from "./types";
+  import { FACETS, VALUE_HINTS, facetLabel } from "./types";
   import Glyph from "./Glyph.svelte";
-  import { ui, count, select, statusClass, facetLabel, type Scored } from "./state.svelte";
+  import Badge from "./Badge.svelte";
+  import { ui, count, select, type Scored } from "./state.svelte";
 
   let { matches, near }: { matches: Scored[]; near: Scored[] } = $props();
 
@@ -58,7 +59,7 @@
         <li>
           <button type="button" class:cur={ui.selected === s.t.id} onclick={() => select(s.t.id)}>
             <Glyph form={s.t.f.form[0]} size={26} />
-            <span class="nm">{s.t.name}{#if s.t.status !== "Stable"}<span class="badge {statusClass(s.t.status)}">{s.t.status === "Beta" ? "beta" : "plugin"}</span>{/if}</span>
+            <span class="nm">{s.t.name}<Badge status={s.t.status} size="sm" /></span>
             <span class="us">{s.t.use}{#if s.level === 1} · differs on {facetLabel(s.m[0]).toLowerCase()}{/if}</span>
           </button>
         </li>
@@ -250,19 +251,5 @@
     margin: 8px 0 0;
     font-size: 13px;
     color: var(--muted);
-  }
-  .badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 0 6px;
-    border-radius: 3px;
-  }
-  .badge.bt {
-    background: var(--beta);
-    color: var(--beta-ink);
-  }
-  .badge.pl {
-    background: var(--plum);
-    color: var(--plum-ink);
   }
 </style>
