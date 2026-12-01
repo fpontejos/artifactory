@@ -4,11 +4,9 @@ Dec 1, 2026 · @Farina Pontejos
 
 ## Summary
 
-Mermaid 12.4.0 documents 33 diagram types, which this doc classifies along 10 facets. Nine of the 33 are explicitly beta and accept only a `-beta` keyword (architecture, radar, venn, wardley, cynefin, treeView, use case, swimlanes, railroad). Two more, treemap and ishikawa, are still documented with a `-beta` keyword although the parser also accepts the plain one. ZenUML is an external plugin rather than part of the core bundle.
+Mermaid 12.4.0 documents 33 diagram types, classified here along 10 facets. Nine of the 33 are explicitly beta and accept only a `-beta` keyword (architecture, radar, venn, wardley, cynefin, treeView, use case, swimlanes, railroad). Two more, treemap and ishikawa, are still documented with a `-beta` keyword although the parser also accepts the plain one. ZenUML is an external plugin rather than part of the core bundle.
 
-The type list comes from the docs sidebar (`packages/mermaid/src/docs/.vitepress/config.ts`) and the `docs/syntax/*.md` pages on the `develop` branch, cross-checked against the diagram detectors compiled into the published `mermaid@12.4.0` npm package. Grid layout appears in the sidebar but is a layout mode for other diagram types, so it is listed as a value of the layout-engine facet, not as a type. The internal `info` and `error` diagrams are excluded.
-
-Read the facets section first; the table then gives one row per type with one column per facet.
+Grid layout appears in the docs sidebar but is a layout mode for other diagram types, so it is listed as a value of the layout-engine facet, not as a type. The internal `info` and `error` diagrams are excluded.
 
 ## Facets
 
@@ -27,11 +25,11 @@ Each facet is independent: a type takes one value per facet (a few take two, wri
 | 9 | Quantitative | Do numeric values in the source drive geometry? | Yes (sizes, angles, positions or lengths come from numbers), Partial (numbers set some geometry, such as durations or scores), No (qualitative) |
 | 10 | Syntax family | What does a source line look like? | Edge statements (`A --> B`), Message lines (`A->>B: text`), Declarations + blocks (`class X { }`, `requirement r { }`), Function calls (`Person(id, "label")`), Indented outline, Section/item lists (`section` + `task : data`), Data rows (`label: value`, CSV, arrays), Coordinates, Grammar rules, Commands (commit, branch, merge), Code-like (ZenUML), Box art (treeView) |
 
-Status and version (keyword, beta flag, release that introduced it) are recorded as two more columns; see the beta section for detail.
+Status and the release that introduced the type share the last column.
 
 ## Classification table
 
-One row per type, in the order of the official docs sidebar. Each type name links to its syntax page in the Mermaid repo.
+Rows follow the order of the docs sidebar. Each type name links to its syntax page.
 
 | Type | Keyword | 1 Subject | 2 Purpose | 3 Lineage | 4 Visual form | 5 Layout | 6 Element typing | 7 Direction | 8 Nesting | 9 Quant. | 10 Syntax family | Status (since) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +46,7 @@ One row per type, in the order of the official docs sidebar. Each type name link
 | [Requirement](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/requirementDiagram.md) | `requirementDiagram` | Structure (traceability) | Design/specify | SysML | Node-link graph | Auto | Typed nodes + typed edges (satisfies, verifies) | Directed | Flat | No | Declarations + blocks | Stable |
 | [Use case](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/usecase.md) | `usecase-beta` | Behavior (functional scope) | Design | UML | Node-link graph | Auto | Typed nodes (actor, use case) | Directed | Containers (systemBoundary) | No | Edge statements + declarations | Beta (v12.0.0) |
 | [GitGraph](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/gitgraph.md) | `gitGraph` | Time (version history) | Explain | Git | Lanes + time axis | Fixed | Typed items (commit types, merge, cherry-pick) | Ordered | Flat (branches as lanes) | No | Commands | Stable |
-| [C4](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/c4.md) | `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` | Structure (software architecture) | Design | C4 model (PlantUML-compatible) | Node-link graph | Fixed (row packing) | Typed nodes (Person, System, Container) | Directed | Containers (boundaries) | No | Function calls | Stable (no beta flag in current docs) |
+| [C4](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/c4.md) | `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` | Structure (software architecture) | Design | C4 model (PlantUML-compatible) | Node-link graph | Fixed (row packing) | Typed nodes (Person, System, Container) | Directed | Containers (boundaries) | No | Function calls | Stable |
 | [Mindmap](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/mindmap.md) | `mindmap` | Hierarchy (ideas) | Explain | None | Tree (radial) | Auto | Generic (shapes) | Undirected | Strict tree | No | Indented outline | Stable |
 | [Timeline](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/timeline.md) | `timeline` | Time (history) | Explain | None | Time axis | Fixed | Generic | Ordered | Containers (section) | No | Section/item lists | Stable |
 | [ZenUML](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/zenuml.md) | `zenuml` | Interaction | Design | UML | Lifeline/sequence | Fixed | Typed edges (sync, async, creation) | Ordered + directed | Containers (nested calls, fragments) | No | Code-like | External plugin |
@@ -59,14 +57,14 @@ One row per type, in the order of the official docs sidebar. Each type name link
 | [Kanban](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/kanban.md) | `kanban` | Work tracking | Plan/track | Agile/Kanban | Grid/columns | Fixed | Typed items (assignee, ticket, priority) | None | Containers (columns) | No | Indented outline | Stable |
 | [Architecture](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/architecture.md) | `architecture-beta` | Structure (cloud/infrastructure) | Design | None | Node-link graph | Auto (author sets edge sides) | Typed nodes (service, junction, icons) | Undirected/mixed | Containers (group) | No | Declarations + edge statements | Beta (v11.1.0) |
 | [Radar](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/radar.md) | `radar-beta` | Quantity (multi-attribute) | Analyze/decide | None | Radial chart | Fixed | No edges | None | Flat | Yes | Data rows | Beta (v11.6.0) |
-| [Event modeling](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/eventmodeling.md) | `eventmodeling` | Behavior (event-sourced information flow) | Design | Event Modeling | Lanes + time axis | Fixed | Typed nodes (ui, cmd, evt, read model) | Ordered + directed | Containers (lanes) | No | Data rows (`tf 01 cmd Name`) | Stable, no beta flag (v11.15.0) |
+| [Event modeling](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/eventmodeling.md) | `eventmodeling` | Behavior (event-sourced information flow) | Design | Event Modeling | Lanes + time axis | Fixed | Typed nodes (ui, cmd, evt, read model) | Ordered + directed | Containers (lanes) | No | Data rows (`tf 01 cmd Name`) | Stable (v11.15.0) |
 | [Treemap](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/treemap.md) | `treemap-beta` (`treemap` accepted) | Quantity + Hierarchy | Report data | None | Area-proportional | Fixed | No edges | None | Strict tree | Yes | Indented outline with values | Beta keyword in docs |
 | [Venn](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/venn.md) | `venn-beta` | Structure (set relationships) | Explain | Venn (set theory) | Regions | Fixed | No edges | None | Flat | Partial (optional set sizes) | Declarations (`set`, `union`) | Beta (v11.12.3) |
 | [Ishikawa](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/ishikawa.md) | `ishikawa-beta` (`ishikawa` accepted) | Strategy (cause analysis) | Analyze/decide | Ishikawa (fishbone) | Tree (fishbone) | Fixed | Generic | Directed (causes to effect) | Strict tree | No | Indented outline | Beta keyword in docs (v11.12.3) |
 | [Wardley](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/wardley.md) | `wardley-beta` | Strategy (value chain evolution) | Analyze/decide | Wardley mapping | Cartesian chart + node-link | Author-placed (coords) | Typed nodes (anchor, component) | Directed | Flat | Yes (coords) | Coordinates + edge statements | Beta (v11.14.0) |
 | [Cynefin](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/cynefin.md) | `cynefin-beta` | Strategy (decision context) | Analyze/decide | Cynefin | Regions | Fixed | Typed regions (5 domains) | Directed (transitions) | Containers (domains) | No | Indented outline | Beta (v11.16.0) |
 | [TreeView](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/treeView.md) | `treeView-beta` | Hierarchy (files/directories) | Explain | None | Tree (directory listing) | Fixed | Typed items (directory vs file) | None | Strict tree | No | Box art / indentation | Beta (v11.14.0) |
-| [Agentflow](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/agentflow.md) | `agentflow` (`agentflow-beta` accepted) | Behavior (LLM agent workflows) | Design | None | Node-link graph | Auto | Typed nodes + typed edges (sequence, reference, failure) | Directed | Containers (`flow … end`) | No | Edge statements | Stable keyword since v12.3.0 (v12.0.0) |
+| [Agentflow](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/agentflow.md) | `agentflow` (`agentflow-beta` accepted) | Behavior (LLM agent workflows) | Design | None | Node-link graph | Auto | Typed nodes + typed edges (sequence, reference, failure) | Directed | Containers (`flow … end`) | No | Edge statements | Stable (v12.0.0) |
 | [Railroad](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/railroad.md) | `railroad-ebnf-beta`, `railroad-abnf-beta`, `railroad-peg-beta`, `railroad-beta` | Grammar | Design/specify | BNF family (EBNF, ABNF, PEG) | Track | Fixed | Typed items (terminal, nonterminal) | Directed (reading order) | Flat (one track per rule) | No | Grammar rules | Beta (v11.16.0) |
 
 Versions in parentheses are those stated in the page heading; pages without one predate the docs' version tagging or do not state it. [Grid layout](https://github.com/mermaid-js/mermaid/blob/develop/docs/syntax/grid-layout.md) (`layout: grid`, v12.3.0) is an optional Auto-layout mode for flowchart, agentflow, state, class, ER, requirement, use case and mindmap.
@@ -102,15 +100,15 @@ Mermaid marks beta status in the keyword itself: a beta type is declared with a 
 | In development within a stable type | State diagram page notes some features "are in development and will be available in a future version" | State (partial) |
 | Stable | Plain keyword only, no warning | All other types |
 
-The XY chart docs still show `xychart-beta` in some later examples (for example the v11.17.0 legend section) while the main examples use `xychart`. C4 was historically labelled experimental in Mermaid's docs; the current page carries no such label, so it is listed as stable here, with that caveat. `flowchart-elk` is a renderer variant of flowchart, not a separate type.
+The XY chart docs still show `xychart-beta` in some later examples (for example the v11.17.0 legend section) while the main examples use `xychart`. C4 was historically labelled experimental in Mermaid's docs; the current page carries no such label. `flowchart-elk` is a renderer variant of flowchart, not a separate type.
 
 ## Sources
 
-All retrieved 1 December 2026. The mermaid.js.org site was not reachable from this environment, so the same Markdown pages were read from the repository.
+All retrieved 1 December 2026.
 
 - [Docs sidebar config](https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/docs/.vitepress/config.ts), `develop` branch: the list of syntax pages
 - [docs/syntax/](https://github.com/mermaid-js/mermaid/tree/develop/docs/syntax), `develop` branch: one page per type, linked from the classification table; source of keywords, versions, beta warnings and example syntax
 - [mermaid 12.4.0 on npm](https://www.npmjs.com/package/mermaid/v/12.4.0): diagram detector regexes in `dist/chunks/mermaid.core`, used to confirm which keywords and `-beta` aliases the parser accepts
 - [packages/mermaid/package.json](https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/package.json): confirms `develop` is at version 12.4.0, matching the npm release
 
-The uploaded all-examples.md holds only an include directive (`virtual:diagramExamples`), so it contributed no types. Facet values are my classification of each type from its docs page; they are judgments, not Mermaid's own categories.
+Facet values are this document's classification of each type from its docs page, not Mermaid's own categories.
