@@ -1,36 +1,17 @@
 <script lang="ts">
   import { renderDiagram } from "./mermaid";
+  import { theme } from "./theme.svelte";
 
   let { code, plugin = false }: { code: string; plugin?: boolean } = $props();
 
   let svg = $state("");
   let error = $state("");
   let busy = $state(true);
-  let dark = $state(isDark());
-
-  function isDark() {
-    const t = document.documentElement.dataset.theme;
-    if (t === "dark") return true;
-    if (t === "light") return false;
-    return matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-
-  $effect(() => {
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const sync = () => (dark = isDark());
-    const mo = new MutationObserver(sync);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    mq.addEventListener("change", sync);
-    return () => {
-      mo.disconnect();
-      mq.removeEventListener("change", sync);
-    };
-  });
 
   let run = 0;
   $effect(() => {
     const src = code;
-    const d = dark;
+    const d = theme.dark;
     if (plugin) {
       busy = false;
       return;

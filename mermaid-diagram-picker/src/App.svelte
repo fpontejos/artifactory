@@ -5,6 +5,7 @@
   import AnswerBar from "./lib/AnswerBar.svelte";
   import TypeGrid from "./lib/TypeGrid.svelte";
   import DetailPanel from "./lib/DetailPanel.svelte";
+  import ThemeToggle from "./lib/ThemeToggle.svelte";
   import { ui, score, persist, select } from "./lib/state.svelte";
 
   $effect(() => {
@@ -34,9 +35,12 @@
 <div class="app {ui.mode}" class:open={!!current}>
   <header class="top">
     <h1>Mermaid diagram picker</h1>
-    <div class="modes" role="tablist" aria-label="Mode">
-      <button type="button" role="tab" aria-selected={ui.mode === "guide"} class:on={ui.mode === "guide"} onclick={() => (ui.mode = "guide")}>Guide me</button>
-      <button type="button" role="tab" aria-selected={ui.mode === "browse"} class:on={ui.mode === "browse"} onclick={() => (ui.mode = "browse")}>Browse all</button>
+    <div class="tools">
+      <div class="modes" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" aria-selected={ui.mode === "guide"} class:on={ui.mode === "guide"} onclick={() => (ui.mode = "guide")}>Guide me</button>
+        <button type="button" role="tab" aria-selected={ui.mode === "browse"} class:on={ui.mode === "browse"} onclick={() => (ui.mode = "browse")}>Browse all</button>
+      </div>
+      <ThemeToggle />
     </div>
   </header>
 
@@ -86,6 +90,11 @@
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
   .modes {
     display: inline-flex;
