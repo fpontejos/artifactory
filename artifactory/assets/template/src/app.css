@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* dark: follows the viewer's theme. The viewer sets data-theme="dark" or
+   "light" on <html> for an explicit choice and nothing for "system", so both
+   cases are covered. A .dark class is never set. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Placeholder palette. Replace the values with one chosen for the subject;
+   keep all three blocks and keep every token defined in each. */
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #1c1d1f;
+  --muted: #62666d;
+  --line: #dcdcd7;
+  --accent: #2f5fd0;
+  --accent-ink: #ffffff;
+  --face-display: ui-sans-serif, system-ui, sans-serif;
+  --face-body: ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141517;
+    --surface: #1d1f22;
+    --ink: #ececea;
+    --muted: #9a9ea6;
+    --line: #2f3237;
+    --accent: #86a8ff;
+    --accent-ink: #10131a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141517;
+  --surface: #1d1f22;
+  --ink: #ececea;
+  --muted: #9a9ea6;
+  --line: #2f3237;
+  --accent: #86a8ff;
+  --accent-ink: #10131a;
+}
+
+/* Maps tokens onto Tailwind utilities: bg-surface, text-muted, border-line,
+   font-display, and so on. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--face-display);
+  --font-body: var(--face-body);
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--face-body);
+}
+/* The side gutter sits on #app, not body: scroll-locking overlays rewrite
+   body padding while open, which would remove a gutter placed there. */
+#app {
+  min-height: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
