@@ -1,0 +1,2166 @@
+{
+  "$schema_note": "Mermaid diagram taxonomy. Facet values per type are normalised for filtering; raw holds the classification wording per facet in facet order.",
+  "mermaidVersion": "12.4.0",
+  "source": "https://claude.ai/artifact/XsS4FQoAXX1zcA2oMdMdDB",
+  "facets": [
+    {
+      "key": "subject",
+      "label": "Subject",
+      "question": "What are you showing?",
+      "values": [
+        "Behavior",
+        "Structure",
+        "Interaction",
+        "Time",
+        "Quantity",
+        "Hierarchy",
+        "Strategy",
+        "Grammar",
+        "Work tracking"
+      ],
+      "hints": {
+        "Behavior": "a process, flow or lifecycle",
+        "Structure": "parts of a system and how they relate",
+        "Interaction": "messages between parties",
+        "Time": "a schedule or history",
+        "Quantity": "data values and amounts",
+        "Hierarchy": "a breakdown into levels",
+        "Strategy": "an analysis or decision frame",
+        "Grammar": "the syntax of a language",
+        "Work tracking": "tasks moving through stages"
+      }
+    },
+    {
+      "key": "purpose",
+      "label": "Purpose",
+      "question": "What will readers do with it?",
+      "values": [
+        "Design/specify",
+        "Explain",
+        "Plan/track",
+        "Analyze/decide",
+        "Report data"
+      ],
+      "hints": {
+        "Design/specify": "pin down how something must be built",
+        "Explain": "help someone understand",
+        "Plan/track": "schedule and follow progress",
+        "Analyze/decide": "compare, prioritise or find causes",
+        "Report data": "present numbers"
+      }
+    },
+    {
+      "key": "form",
+      "label": "Visual form",
+      "question": "What shape should it take?",
+      "values": [
+        "Node-link graph",
+        "Lifeline/sequence",
+        "Lanes",
+        "Time axis",
+        "Cartesian chart",
+        "Radial chart",
+        "Area-proportional",
+        "Grid/columns",
+        "Tree",
+        "Regions",
+        "Track"
+      ],
+      "hints": {
+        "Node-link graph": "boxes joined by lines",
+        "Lifeline/sequence": "participants with messages down the page",
+        "Lanes": "rows or columns per actor",
+        "Time axis": "laid along dates or order",
+        "Cartesian chart": "x and y axes",
+        "Radial chart": "around a circle",
+        "Area-proportional": "areas sized by value",
+        "Grid/columns": "cells and columns",
+        "Tree": "branching levels",
+        "Regions": "overlapping or divided areas",
+        "Track": "a railway-style line"
+      }
+    },
+    {
+      "key": "quant",
+      "label": "Quantitative",
+      "question": "Do numbers drive the drawing?",
+      "values": [
+        "Yes",
+        "Partial",
+        "No"
+      ],
+      "hints": {
+        "Yes": "numbers set sizes or positions",
+        "Partial": "some numbers, such as dates or scores",
+        "No": "only labels and links"
+      }
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "question": "How stable must it be?",
+      "values": [
+        "Stable",
+        "Beta",
+        "External plugin"
+      ],
+      "hints": {
+        "Stable": "no syntax changes expected",
+        "Beta": "syntax may still change",
+        "External plugin": "needs an extra package"
+      }
+    },
+    {
+      "key": "lineage",
+      "label": "Notation",
+      "question": "Which notation or method?",
+      "values": [
+        "None",
+        "UML",
+        "SysML",
+        "ER",
+        "C4 model",
+        "Event Modeling",
+        "Wardley mapping",
+        "Cynefin",
+        "Ishikawa",
+        "Venn",
+        "BNF family",
+        "Git",
+        "Agile/Kanban",
+        "CX journey mapping"
+      ],
+      "more": true,
+      "hints": {}
+    },
+    {
+      "key": "layout",
+      "label": "Layout control",
+      "question": "Who decides positions?",
+      "values": [
+        "Auto",
+        "Fixed",
+        "Author-placed"
+      ],
+      "more": true,
+      "hints": {}
+    },
+    {
+      "key": "typing",
+      "label": "Element typing",
+      "question": "Generic boxes or typed elements?",
+      "values": [
+        "Generic",
+        "Typed nodes",
+        "Typed nodes + edges",
+        "No edges"
+      ],
+      "more": true,
+      "hints": {}
+    },
+    {
+      "key": "direction",
+      "label": "Directionality",
+      "question": "What do links or axes express?",
+      "values": [
+        "Directed",
+        "Undirected/mixed",
+        "Ordered",
+        "None"
+      ],
+      "more": true,
+      "hints": {}
+    },
+    {
+      "key": "nesting",
+      "label": "Nesting",
+      "question": "How is containment shown?",
+      "values": [
+        "Flat",
+        "Containers",
+        "Strict tree"
+      ],
+      "more": true,
+      "hints": {}
+    },
+    {
+      "key": "syntax",
+      "label": "Syntax family",
+      "question": "What should a source line look like?",
+      "values": [
+        "Edge statements",
+        "Message lines",
+        "Declarations + blocks",
+        "Function calls",
+        "Indented outline",
+        "Section/item lists",
+        "Data rows",
+        "Coordinates",
+        "Grammar rules",
+        "Commands",
+        "Code-like",
+        "Box art"
+      ],
+      "more": true,
+      "hints": {}
+    }
+  ],
+  "rawOrder": [
+    "subject",
+    "purpose",
+    "lineage",
+    "form",
+    "layout",
+    "typing",
+    "direction",
+    "nesting",
+    "quant",
+    "syntax"
+  ],
+  "families": [
+    "Process graphs",
+    "Interaction sequences",
+    "Structural models",
+    "Time-axis diagrams",
+    "Quantitative charts",
+    "Trees",
+    "Analysis frameworks",
+    "Format specifications",
+    "Work tracking"
+  ],
+  "types": [
+    {
+      "id": "flowchart",
+      "name": "Flowchart",
+      "keyword": "flowchart, graph",
+      "use": "Steps, decisions and branches of a process, or any boxes-and-arrows graph.",
+      "family": [
+        "Process graphs"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior",
+          "Structure"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Edge statements"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Behavior + Structure",
+        "Explain",
+        "None",
+        "Node-link graph",
+        "Auto",
+        "Generic (shapes)",
+        "Directed",
+        "Containers (subgraph)",
+        "No",
+        "Edge statements"
+      ],
+      "tags": "process workflow steps decision branch algorithm logic pipeline procedure flow diagram boxes arrows",
+      "doc": "flowchart",
+      "example": "flowchart LR\n  A[Order received] --> B{In stock?}\n  B -- Yes --> C[Pick and pack]\n  B -- No --> D[Back-order]\n  D --> C\n  C --> E([Shipped])"
+    },
+    {
+      "id": "swimlanes",
+      "name": "Swimlanes",
+      "keyword": "swimlane-beta",
+      "use": "A process split by who does each step, with handoffs between lanes.",
+      "family": [
+        "Process graphs"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Lanes",
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Edge statements"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.16.0)",
+      "raw": [
+        "Behavior (handoffs)",
+        "Explain",
+        "None (BPMN-style lanes)",
+        "Lanes + node-link",
+        "Auto within lanes",
+        "Generic",
+        "Directed",
+        "Containers (lanes)",
+        "No",
+        "Edge statements"
+      ],
+      "tags": "process handoff roles departments teams responsibilities bpmn cross-functional who does what",
+      "doc": "swimlanes",
+      "example": "swimlane-beta LR\n  subgraph Customer\n    Browse[Browse catalogue]\n    Pay[Pay]\n  end\n  subgraph Warehouse\n    Pick[Pick items]\n    Ship[Ship order]\n  end\n  subgraph Finance\n    Invoice[Raise invoice]\n  end\n  Browse --> Pay\n  Pay --> Pick\n  Pick --> Ship\n  Pay --> Invoice"
+    },
+    {
+      "id": "sequence",
+      "name": "Sequence",
+      "keyword": "sequenceDiagram",
+      "use": "Messages exchanged between participants, in time order.",
+      "family": [
+        "Interaction sequences"
+      ],
+      "facets": {
+        "subject": [
+          "Interaction"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "UML"
+        ],
+        "form": [
+          "Lifeline/sequence"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Ordered",
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Message lines"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Interaction",
+        "Design",
+        "UML",
+        "Lifeline/sequence",
+        "Fixed",
+        "Typed nodes + typed edges",
+        "Ordered + directed",
+        "Containers (box, loop/alt)",
+        "No",
+        "Message lines"
+      ],
+      "tags": "api calls request response messages services protocol login authentication handshake interaction",
+      "doc": "sequenceDiagram",
+      "example": "sequenceDiagram\n  autonumber\n  actor Customer\n  participant Web as Web app\n  participant API as API gateway\n  participant Bank\n  Customer->>Web: Place order\n  Web->>API: POST /orders\n  activate API\n  API->>Bank: Authorise payment\n  Bank-->>API: Approved\n  API-->>Web: 201 Created\n  deactivate API\n  Web-->>Customer: Order confirmed"
+    },
+    {
+      "id": "class",
+      "name": "Class",
+      "keyword": "classDiagram",
+      "use": "Classes, their attributes and methods, and how they relate.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "UML"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Declarations + blocks",
+          "Edge statements"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Structure",
+        "Design",
+        "UML",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes + typed edges",
+        "Directed",
+        "Containers (namespace)",
+        "No",
+        "Declarations + blocks, edge statements"
+      ],
+      "tags": "classes objects oop domain model inheritance interfaces code structure types",
+      "doc": "classDiagram",
+      "example": "classDiagram\n  class Customer {\n    +String name\n    +String email\n  }\n  class Order {\n    +String id\n    +total() Money\n  }\n  class LineItem {\n    +int quantity\n  }\n  class Payment {\n    <<interface>>\n    +authorise() bool\n  }\n  Customer \"1\" --> \"*\" Order : places\n  Order \"1\" *-- \"*\" LineItem\n  Order --> Payment"
+    },
+    {
+      "id": "state",
+      "name": "State",
+      "keyword": "stateDiagram-v2",
+      "use": "The states something can be in and the transitions between them.",
+      "family": [
+        "Process graphs"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "UML"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Edge statements"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable; some features in development",
+      "raw": [
+        "Behavior",
+        "Design",
+        "UML",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes (start, end, fork, choice)",
+        "Directed",
+        "Containers (composite states)",
+        "No",
+        "Edge statements"
+      ],
+      "tags": "states lifecycle status transitions state machine order status workflow states",
+      "doc": "stateDiagram",
+      "example": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Review : submit\n  Review --> Draft : request changes\n  Review --> Published : approve\n  Published --> Archived\n  Archived --> [*]"
+    },
+    {
+      "id": "er",
+      "name": "Entity relationship",
+      "keyword": "erDiagram",
+      "use": "Database entities, their fields and cardinalities.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "ER"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Undirected/mixed"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Declarations + blocks"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Structure (data)",
+        "Design",
+        "ER (crow's foot)",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes + typed edges (cardinality)",
+        "Undirected",
+        "Flat",
+        "No",
+        "Declarations + blocks"
+      ],
+      "tags": "database schema tables entities relationships data model sql foreign keys",
+      "doc": "entityRelationshipDiagram",
+      "example": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  CUSTOMER {\n    string name\n    string custNumber\n  }\n  ORDER ||--|{ LINE-ITEM : contains\n  ORDER {\n    int orderNumber\n    string deliveryAddress\n  }\n  LINE-ITEM {\n    string productCode\n    int quantity\n  }"
+    },
+    {
+      "id": "journey",
+      "name": "User journey",
+      "keyword": "journey",
+      "use": "The steps a user takes, scored by how each one feels.",
+      "family": [
+        "Time-axis diagrams"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "CX journey mapping"
+        ],
+        "form": [
+          "Time axis"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Ordered"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "Partial"
+        ],
+        "syntax": [
+          "Section/item lists"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Behavior (experience)",
+        "Analyze",
+        "CX journey mapping",
+        "Time axis",
+        "Fixed",
+        "Typed items (score, actors)",
+        "Ordered",
+        "Containers (section)",
+        "Partial (1–5 score)",
+        "Section/item lists"
+      ],
+      "tags": "user experience customer journey steps satisfaction pain points ux cx",
+      "doc": "userJourney",
+      "example": "journey\n  title My working day\n  section Go to work\n    Make tea: 5: Me\n    Go upstairs: 3: Me\n    Do work: 1: Me, Cat\n  section Go home\n    Go downstairs: 5: Me\n    Sit down: 5: Me"
+    },
+    {
+      "id": "gantt",
+      "name": "Gantt",
+      "keyword": "gantt",
+      "use": "A project schedule: tasks, durations, dependencies and milestones.",
+      "family": [
+        "Time-axis diagrams"
+      ],
+      "facets": {
+        "subject": [
+          "Time"
+        ],
+        "purpose": [
+          "Plan/track"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Time axis"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Ordered",
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "Partial"
+        ],
+        "syntax": [
+          "Section/item lists"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Time (schedule)",
+        "Plan/track",
+        "None",
+        "Time axis",
+        "Fixed",
+        "Typed items (task, milestone, crit)",
+        "Ordered + dependencies",
+        "Containers (section)",
+        "Partial (dates, durations)",
+        "Section/item lists"
+      ],
+      "tags": "project schedule plan timeline tasks deadlines roadmap milestones dependencies",
+      "doc": "gantt",
+      "example": "gantt\n  title Website relaunch\n  dateFormat YYYY-MM-DD\n  section Design\n    Wireframes     :done, a1, 2026-01-05, 10d\n    Visual design  :active, a2, after a1, 12d\n  section Build\n    Front end      :b1, after a2, 20d\n    Content entry  :b2, after a2, 15d\n  section Launch\n    Go live        :milestone, after b1, 0d"
+    },
+    {
+      "id": "pie",
+      "name": "Pie",
+      "keyword": "pie",
+      "use": "Parts of a whole, as slices.",
+      "family": [
+        "Quantitative charts"
+      ],
+      "facets": {
+        "subject": [
+          "Quantity"
+        ],
+        "purpose": [
+          "Report data"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Radial chart"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Quantity (parts of whole)",
+        "Report data",
+        "None",
+        "Radial chart",
+        "Fixed",
+        "No edges",
+        "None",
+        "Flat",
+        "Yes",
+        "Data rows"
+      ],
+      "tags": "share proportion percentage parts of whole breakdown composition",
+      "doc": "pie",
+      "example": "pie title Pets adopted by volunteers\n  \"Dogs\" : 386\n  \"Cats\" : 85\n  \"Rats\" : 15"
+    },
+    {
+      "id": "quadrant",
+      "name": "Quadrant chart",
+      "keyword": "quadrantChart",
+      "use": "Items placed on a 2×2 matrix for prioritisation.",
+      "family": [
+        "Analysis frameworks"
+      ],
+      "facets": {
+        "subject": [
+          "Strategy"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Cartesian chart"
+        ],
+        "layout": [
+          "Author-placed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Coordinates"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Strategy (2x2 prioritization)",
+        "Analyze/decide",
+        "None (2x2 matrix)",
+        "Cartesian chart",
+        "Author-placed (0–1 coords)",
+        "No edges",
+        "None (axes)",
+        "Flat",
+        "Yes",
+        "Coordinates"
+      ],
+      "tags": "prioritisation priority 2x2 matrix effort impact urgent important positioning",
+      "doc": "quadrantChart",
+      "example": "quadrantChart\n  title Reach and engagement of campaigns\n  x-axis Low Reach --> High Reach\n  y-axis Low Engagement --> High Engagement\n  quadrant-1 We should expand\n  quadrant-2 Need to promote\n  quadrant-3 Re-evaluate\n  quadrant-4 May be improved\n  Campaign A: [0.3, 0.6]\n  Campaign B: [0.45, 0.23]\n  Campaign C: [0.57, 0.69]\n  Campaign D: [0.78, 0.34]"
+    },
+    {
+      "id": "requirement",
+      "name": "Requirement",
+      "keyword": "requirementDiagram",
+      "use": "Requirements and the elements that satisfy or verify them.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "SysML"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Declarations + blocks"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Structure (traceability)",
+        "Design/specify",
+        "SysML",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes + typed edges (satisfies, verifies)",
+        "Directed",
+        "Flat",
+        "No",
+        "Declarations + blocks"
+      ],
+      "tags": "requirements traceability specification verification compliance sysml",
+      "doc": "requirementDiagram",
+      "example": "requirementDiagram\n  requirement checkout_req {\n    id: 1\n    text: Orders must be payable online.\n    risk: high\n    verifymethod: test\n  }\n  functionalRequirement payment_req {\n    id: 1.1\n    text: Card payments must be authorised.\n    risk: high\n    verifymethod: test\n  }\n  element checkout_service {\n    type: service\n  }\n  checkout_req - contains -> payment_req\n  checkout_service - satisfies -> payment_req"
+    },
+    {
+      "id": "usecase",
+      "name": "Use case",
+      "keyword": "usecase-beta",
+      "use": "What actors can do with a system, inside its boundary.",
+      "family": [
+        "Process graphs"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "UML"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Edge statements",
+          "Declarations + blocks"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v12.0.0)",
+      "raw": [
+        "Behavior (functional scope)",
+        "Design",
+        "UML",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes (actor, use case)",
+        "Directed",
+        "Containers (systemBoundary)",
+        "No",
+        "Edge statements + declarations"
+      ],
+      "tags": "actors use cases features scope system boundary user goals",
+      "doc": "usecase",
+      "example": "usecase-beta\ndirection LR\nactor Customer\nactor Support\nsystemBoundary Storefront\n  Browse(\"Browse catalogue\")\n  Checkout(\"Checkout\")\nend\nsystemBoundary Fulfilment\n  Track(\"Track delivery\")\nend\nCustomer --> Browse\nCustomer --> Checkout\nCustomer --> Track\nSupport --> Track"
+    },
+    {
+      "id": "gitgraph",
+      "name": "GitGraph",
+      "keyword": "gitGraph",
+      "use": "Branches, commits and merges in a Git history.",
+      "family": [
+        "Time-axis diagrams"
+      ],
+      "facets": {
+        "subject": [
+          "Time"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "Git"
+        ],
+        "form": [
+          "Lanes",
+          "Time axis"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Ordered"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Commands"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Time (version history)",
+        "Explain",
+        "Git",
+        "Lanes + time axis",
+        "Fixed",
+        "Typed items (commit types, merge, cherry-pick)",
+        "Ordered",
+        "Flat (branches as lanes)",
+        "No",
+        "Commands"
+      ],
+      "tags": "git branches commits merges branching strategy release history version control",
+      "doc": "gitgraph",
+      "example": "gitGraph\n  commit\n  commit\n  branch develop\n  checkout develop\n  commit\n  commit\n  checkout main\n  merge develop\n  commit"
+    },
+    {
+      "id": "c4",
+      "name": "C4",
+      "keyword": "C4Context, C4Container, C4Component, C4Dynamic, C4Deployment",
+      "use": "Software architecture at context, container or component level.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "C4 model"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Function calls"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable (no beta flag in current docs; historically experimental)",
+      "raw": [
+        "Structure (software architecture)",
+        "Design",
+        "C4 model (PlantUML-compatible)",
+        "Node-link graph",
+        "Fixed (row packing)",
+        "Typed nodes (Person, System, Container)",
+        "Directed",
+        "Containers (boundaries)",
+        "No",
+        "Function calls"
+      ],
+      "tags": "software architecture system context containers components c4 microservices",
+      "doc": "c4",
+      "example": "C4Context\n  title Internet banking: system context\n  Person(customer, \"Banking customer\", \"Holds personal accounts\")\n  System(bank, \"Internet banking\", \"Views balances, makes payments\")\n  System_Ext(mail, \"E-mail system\")\n  SystemDb_Ext(core, \"Mainframe\", \"Core banking records\")\n  Rel(customer, bank, \"Uses\")\n  Rel(bank, core, \"Reads and writes\")\n  Rel(bank, mail, \"Sends e-mails\", \"SMTP\")\n  Rel(mail, customer, \"Delivers e-mails to\")"
+    },
+    {
+      "id": "mindmap",
+      "name": "Mindmap",
+      "keyword": "mindmap",
+      "use": "Ideas branching from one central topic.",
+      "family": [
+        "Trees"
+      ],
+      "facets": {
+        "subject": [
+          "Hierarchy"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Tree"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Undirected/mixed"
+        ],
+        "nesting": [
+          "Strict tree"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Indented outline"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Hierarchy (ideas)",
+        "Explain",
+        "None",
+        "Tree (radial)",
+        "Auto",
+        "Generic (shapes)",
+        "Undirected",
+        "Strict tree",
+        "No",
+        "Indented outline"
+      ],
+      "tags": "ideas brainstorm topics concepts notes outline",
+      "doc": "mindmap",
+      "example": "mindmap\n  root((Launch plan))\n    Audience\n      Existing users\n      New sign-ups\n    Channels\n      Email\n      Blog\n      Social\n    Metrics\n      Activation\n      Retention"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "keyword": "timeline",
+      "use": "Events in chronological order, grouped by period.",
+      "family": [
+        "Time-axis diagrams"
+      ],
+      "facets": {
+        "subject": [
+          "Time"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Time axis"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Ordered"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Section/item lists"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Time (history)",
+        "Explain",
+        "None",
+        "Time axis",
+        "Fixed",
+        "Generic",
+        "Ordered",
+        "Containers (section)",
+        "No",
+        "Section/item lists"
+      ],
+      "tags": "history events chronology milestones over the years",
+      "doc": "timeline",
+      "example": "timeline\n  title History of Social Media Platform\n  2002 : LinkedIn\n  2004 : Facebook : Google\n  2005 : YouTube\n  2006 : Twitter"
+    },
+    {
+      "id": "zenuml",
+      "name": "ZenUML",
+      "keyword": "zenuml",
+      "use": "Sequence diagrams written as code-like method calls.",
+      "family": [
+        "Interaction sequences"
+      ],
+      "facets": {
+        "subject": [
+          "Interaction"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "UML"
+        ],
+        "form": [
+          "Lifeline/sequence"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Ordered",
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Code-like"
+        ]
+      },
+      "status": "External plugin",
+      "statusNote": "External plugin (@mermaid-js/mermaid-zenuml)",
+      "raw": [
+        "Interaction",
+        "Design",
+        "UML",
+        "Lifeline/sequence",
+        "Fixed",
+        "Typed edges (sync, async, creation)",
+        "Ordered + directed",
+        "Containers (nested calls, fragments)",
+        "No",
+        "Code-like"
+      ],
+      "tags": "sequence api calls method calls code-like interaction",
+      "doc": "zenuml",
+      "example": "zenuml\n  title Demo\n  Alice->John: Hello John, how are you?\n  John->Alice: Great!\n  Alice->John: See you later!"
+    },
+    {
+      "id": "sankey",
+      "name": "Sankey",
+      "keyword": "sankey (sankey-beta accepted)",
+      "use": "Flows between stages, with widths proportional to amount.",
+      "family": [
+        "Quantitative charts"
+      ],
+      "facets": {
+        "subject": [
+          "Quantity"
+        ],
+        "purpose": [
+          "Report data"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Area-proportional"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable (v10.3.0); -beta alias kept",
+      "raw": [
+        "Quantity (flows)",
+        "Report data",
+        "None",
+        "Area-proportional",
+        "Fixed",
+        "Generic nodes, weighted edges",
+        "Directed",
+        "Flat",
+        "Yes",
+        "Data rows (CSV)"
+      ],
+      "tags": "flows funnel conversion energy budget money flow transfers",
+      "doc": "sankey",
+      "example": "sankey\n\nVisitors,Sign-ups,420\nVisitors,Bounced,1580\nSign-ups,Trial,300\nSign-ups,Inactive,120\nTrial,Paid,90\nTrial,Churned,210"
+    },
+    {
+      "id": "xychart",
+      "name": "XY chart",
+      "keyword": "xychart (xychart-beta accepted)",
+      "use": "Bar and line series on x and y axes.",
+      "family": [
+        "Quantitative charts"
+      ],
+      "facets": {
+        "subject": [
+          "Quantity"
+        ],
+        "purpose": [
+          "Report data"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Cartesian chart"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable; -beta alias kept",
+      "raw": [
+        "Quantity (series)",
+        "Report data",
+        "None",
+        "Cartesian chart",
+        "Fixed",
+        "No edges",
+        "None (axes)",
+        "Flat",
+        "Yes",
+        "Data rows (arrays)"
+      ],
+      "tags": "trend line chart bar chart metrics over time sales revenue series",
+      "doc": "xyChart",
+      "example": "xychart\n  title \"Sales Revenue\"\n  x-axis [jan, feb, mar, apr, may, jun]\n  y-axis \"Revenue (in $)\" 4000 --> 11000\n  bar [5000, 6000, 7500, 8200, 9500, 10500]\n  line [5000, 6000, 7500, 8200, 9500, 10500]"
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "keyword": "block (block-beta accepted)",
+      "use": "System blocks laid out by hand in columns, with links.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Grid/columns",
+          "Node-link graph"
+        ],
+        "layout": [
+          "Author-placed"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Declarations + blocks",
+          "Edge statements"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable; -beta alias kept",
+      "raw": [
+        "Structure (system blocks)",
+        "Explain",
+        "None",
+        "Grid/columns + node-link",
+        "Author-placed (columns, spans)",
+        "Generic",
+        "Directed",
+        "Containers (nested blocks)",
+        "No",
+        "Declarations + edge statements"
+      ],
+      "tags": "blocks system layout components hardware layered architecture",
+      "doc": "block",
+      "example": "block\n  columns 3\n  Frontend:3\n  API Auth Billing\n  space:3\n  db[(\"Database\")]:3\n  API --> db\n  Billing --> db"
+    },
+    {
+      "id": "packet",
+      "name": "Packet",
+      "keyword": "packet (packet-beta accepted)",
+      "use": "Bit-level layout of a network packet or binary format.",
+      "family": [
+        "Format specifications"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Grid/columns"
+        ],
+        "layout": [
+          "Author-placed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable (v11.0.0); -beta alias kept",
+      "raw": [
+        "Structure (data format)",
+        "Design/specify",
+        "None (RFC-style bit layout)",
+        "Grid/columns (bit rows)",
+        "Author-placed (bit ranges)",
+        "No edges",
+        "None",
+        "Flat",
+        "Yes (bit widths)",
+        "Data rows (ranges)"
+      ],
+      "tags": "packet header protocol bits bytes binary format network frame",
+      "doc": "packet",
+      "example": "packet\ntitle UDP Packet\n+16: \"Source Port\"\n+16: \"Destination Port\"\n32-47: \"Length\"\n48-63: \"Checksum\"\n64-95: \"Data (variable length)\""
+    },
+    {
+      "id": "kanban",
+      "name": "Kanban",
+      "keyword": "kanban",
+      "use": "Work items in status columns, with assignees and tickets.",
+      "family": [
+        "Work tracking"
+      ],
+      "facets": {
+        "subject": [
+          "Work tracking"
+        ],
+        "purpose": [
+          "Plan/track"
+        ],
+        "lineage": [
+          "Agile/Kanban"
+        ],
+        "form": [
+          "Grid/columns"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Indented outline"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable",
+      "raw": [
+        "Work tracking",
+        "Plan/track",
+        "Agile/Kanban",
+        "Grid/columns",
+        "Fixed",
+        "Typed items (assignee, ticket, priority)",
+        "None",
+        "Containers (columns)",
+        "No",
+        "Indented outline"
+      ],
+      "tags": "tasks board backlog to do in progress done tickets sprint",
+      "doc": "kanban",
+      "example": "kanban\n  todo[To do]\n    t1[Write release notes]\n    t2[Update docs]@{ assigned: 'ana', priority: 'High' }\n  doing[In progress]\n    t3[Fix login bug]@{ ticket: WEB-212 }\n  done[Done]\n    t4[Ship v2.1]"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "keyword": "architecture-beta",
+      "use": "Cloud or infrastructure services, grouped, with icons.",
+      "family": [
+        "Structural models"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Undirected/mixed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Declarations + blocks",
+          "Edge statements"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.1.0)",
+      "raw": [
+        "Structure (cloud/infrastructure)",
+        "Design",
+        "None",
+        "Node-link graph",
+        "Auto (author sets edge sides)",
+        "Typed nodes (service, junction, icons)",
+        "Undirected/mixed",
+        "Containers (group)",
+        "No",
+        "Declarations + edge statements"
+      ],
+      "tags": "cloud infrastructure services servers databases aws deployment network",
+      "doc": "architecture",
+      "example": "architecture-beta\n  group api(cloud)[API]\n\n  service db(database)[Database] in api\n  service disk1(disk)[Storage] in api\n  service disk2(disk)[Storage] in api\n  service server(server)[Server] in api\n\n  db:L -- R:server\n  disk1:T -- B:server\n  disk2:T -- B:db"
+    },
+    {
+      "id": "radar",
+      "name": "Radar",
+      "keyword": "radar-beta",
+      "use": "Several options scored on the same set of attributes.",
+      "family": [
+        "Quantitative charts"
+      ],
+      "facets": {
+        "subject": [
+          "Quantity"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Radial chart"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.6.0)",
+      "raw": [
+        "Quantity (multi-attribute)",
+        "Analyze/decide",
+        "None",
+        "Radial chart",
+        "Fixed",
+        "No edges",
+        "None",
+        "Flat",
+        "Yes",
+        "Data rows"
+      ],
+      "tags": "compare options scores ratings skills attributes evaluation spider",
+      "doc": "radar",
+      "example": "radar-beta\n  title Restaurant Comparison\n  axis food[\"Food Quality\"], service[\"Service\"], price[\"Price\"]\n  axis ambiance[\"Ambiance\"]\n  curve a[\"Restaurant A\"]{4, 3, 2, 4}\n  curve b[\"Restaurant B\"]{3, 4, 3, 3}\n  curve c[\"Restaurant C\"]{2, 3, 4, 2}\n  max 5"
+    },
+    {
+      "id": "eventmodeling",
+      "name": "Event modeling",
+      "keyword": "eventmodeling",
+      "use": "UI, commands, events and read models along an event-sourced timeline.",
+      "family": [
+        "Time-axis diagrams"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "Event Modeling"
+        ],
+        "form": [
+          "Lanes",
+          "Time axis"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Ordered",
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Data rows"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable, no beta flag (v11.15.0)",
+      "raw": [
+        "Behavior (event-sourced information flow)",
+        "Design",
+        "Event Modeling",
+        "Lanes + time axis",
+        "Fixed",
+        "Typed nodes (ui, cmd, evt, read model)",
+        "Ordered + directed",
+        "Containers (lanes)",
+        "No",
+        "Data rows (tf 01 cmd Name)"
+      ],
+      "tags": "event sourcing commands events read models cqrs domain events",
+      "doc": "eventmodeling",
+      "example": "eventmodeling\n\ntf 01 ui CartUI\ntf 02 cmd AddItem { description: string }\ntf 03 evt ItemAdded { description: string }\ntf 04 rmo CartItems"
+    },
+    {
+      "id": "treemap",
+      "name": "Treemap",
+      "keyword": "treemap-beta (treemap accepted)",
+      "use": "A hierarchy where each item's area shows its size.",
+      "family": [
+        "Quantitative charts",
+        "Trees"
+      ],
+      "facets": {
+        "subject": [
+          "Quantity",
+          "Hierarchy"
+        ],
+        "purpose": [
+          "Report data"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Area-proportional"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Strict tree"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Indented outline"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta keyword in docs; plain keyword accepted",
+      "raw": [
+        "Quantity + Hierarchy",
+        "Report data",
+        "None",
+        "Area-proportional",
+        "Fixed",
+        "No edges",
+        "None",
+        "Strict tree",
+        "Yes",
+        "Indented outline with values"
+      ],
+      "tags": "hierarchy sizes budget breakdown disk usage nested proportions",
+      "doc": "treemap",
+      "example": "treemap-beta\n\"Products\"\n    \"Electronics\"\n        \"Phones\": 50\n        \"Computers\": 30\n        \"Accessories\": 20\n    \"Clothing\"\n        \"Men's\": 40\n        \"Women's\": 40"
+    },
+    {
+      "id": "venn",
+      "name": "Venn",
+      "keyword": "venn-beta",
+      "use": "Overlapping sets and what their intersections mean.",
+      "family": [
+        "Analysis frameworks"
+      ],
+      "facets": {
+        "subject": [
+          "Structure"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "Venn"
+        ],
+        "form": [
+          "Regions"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "No edges"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Partial"
+        ],
+        "syntax": [
+          "Declarations + blocks"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.12.3)",
+      "raw": [
+        "Structure (set relationships)",
+        "Explain",
+        "Venn (set theory)",
+        "Regions",
+        "Fixed",
+        "No edges",
+        "None",
+        "Flat",
+        "Partial (optional set sizes)",
+        "Declarations (set, union)"
+      ],
+      "tags": "sets overlap intersection common shared venn",
+      "doc": "venn",
+      "example": "venn-beta\n  title What makes a good feature\n  set Desirable\n  set Feasible\n  set Viable\n  union Desirable,Feasible[\"Buildable\"]\n  union Feasible,Viable[\"Sustainable\"]\n  union Desirable,Viable[\"Marketable\"]\n  union Desirable,Feasible,Viable[\"Ship it\"]"
+    },
+    {
+      "id": "ishikawa",
+      "name": "Ishikawa",
+      "keyword": "ishikawa-beta (ishikawa accepted)",
+      "use": "Causes of a problem, grouped on a fishbone.",
+      "family": [
+        "Trees",
+        "Analysis frameworks"
+      ],
+      "facets": {
+        "subject": [
+          "Strategy"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "Ishikawa"
+        ],
+        "form": [
+          "Tree"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Generic"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Strict tree"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Indented outline"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta keyword in docs (v11.12.3); plain keyword accepted",
+      "raw": [
+        "Strategy (cause analysis)",
+        "Analyze/decide",
+        "Ishikawa (fishbone)",
+        "Tree (fishbone)",
+        "Fixed",
+        "Generic",
+        "Directed (causes to effect)",
+        "Strict tree",
+        "No",
+        "Indented outline"
+      ],
+      "tags": "root cause analysis causes fishbone problem defect incident",
+      "doc": "ishikawa",
+      "example": "ishikawa-beta\n    Blurry Photo\n    Process\n        Out of focus\n        Shutter speed too slow\n    User\n        Shaky hands\n    Equipment\n        Dirty lens\n        Damaged sensor\n    Environment\n        Subject moved too quickly\n        Too dark"
+    },
+    {
+      "id": "wardley",
+      "name": "Wardley",
+      "keyword": "wardley-beta",
+      "use": "A value chain plotted against how evolved each component is.",
+      "family": [
+        "Analysis frameworks"
+      ],
+      "facets": {
+        "subject": [
+          "Strategy"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "Wardley mapping"
+        ],
+        "form": [
+          "Cartesian chart",
+          "Node-link graph"
+        ],
+        "layout": [
+          "Author-placed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "Yes"
+        ],
+        "syntax": [
+          "Coordinates",
+          "Edge statements"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.14.0)",
+      "raw": [
+        "Strategy (value chain evolution)",
+        "Analyze/decide",
+        "Wardley mapping",
+        "Cartesian chart + node-link",
+        "Author-placed (coords)",
+        "Typed nodes (anchor, component)",
+        "Directed",
+        "Flat",
+        "Yes (coords)",
+        "Coordinates + edge statements"
+      ],
+      "tags": "strategy value chain evolution wardley map commodity",
+      "doc": "wardley",
+      "example": "wardley-beta\ntitle Tea Shop Value Chain\n\nanchor Business [0.95, 0.63]\ncomponent Cup of Tea [0.79, 0.61]\ncomponent Tea [0.63, 0.81]\ncomponent Hot Water [0.52, 0.80]\ncomponent Kettle [0.43, 0.35]\ncomponent Power [0.10, 0.70]\n\nBusiness -> Cup of Tea\nCup of Tea -> Tea\nCup of Tea -> Hot Water\nHot Water -> Kettle\nKettle -> Power\n\nevolve Kettle 0.62"
+    },
+    {
+      "id": "cynefin",
+      "name": "Cynefin",
+      "keyword": "cynefin-beta",
+      "use": "Situations sorted into Cynefin decision domains.",
+      "family": [
+        "Analysis frameworks"
+      ],
+      "facets": {
+        "subject": [
+          "Strategy"
+        ],
+        "purpose": [
+          "Analyze/decide"
+        ],
+        "lineage": [
+          "Cynefin"
+        ],
+        "form": [
+          "Regions"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Indented outline"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.16.0)",
+      "raw": [
+        "Strategy (decision context)",
+        "Analyze/decide",
+        "Cynefin",
+        "Regions",
+        "Fixed",
+        "Typed regions (5 domains)",
+        "Directed (transitions)",
+        "Containers (domains)",
+        "No",
+        "Indented outline"
+      ],
+      "tags": "decision making complexity sense-making domains",
+      "doc": "cynefin",
+      "example": "cynefin-beta\n  title Incident Response\n  complex\n    \"Investigate root cause\"\n  complicated\n    \"Analyze performance data\"\n  clear\n    \"Restart service\"\n  chaotic\n    \"Page on-call immediately\"\n  confusion\n    \"Unknown failure mode\""
+    },
+    {
+      "id": "treeview",
+      "name": "TreeView",
+      "keyword": "treeView-beta",
+      "use": "A file and directory listing.",
+      "family": [
+        "Trees"
+      ],
+      "facets": {
+        "subject": [
+          "Hierarchy"
+        ],
+        "purpose": [
+          "Explain"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Tree"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "None"
+        ],
+        "nesting": [
+          "Strict tree"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Box art"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.14.0)",
+      "raw": [
+        "Hierarchy (files/directories)",
+        "Explain",
+        "None",
+        "Tree (directory listing)",
+        "Fixed",
+        "Typed items (directory vs file)",
+        "None",
+        "Strict tree",
+        "No",
+        "Box art / indentation"
+      ],
+      "tags": "files folders directory structure project layout repository",
+      "doc": "treeView",
+      "example": "treeView-beta\n├── src/\n│   ├── index.ts\n│   └── utils.ts\n├── package.json\n└── README.md"
+    },
+    {
+      "id": "agentflow",
+      "name": "Agentflow",
+      "keyword": "agentflow (agentflow-beta accepted)",
+      "use": "LLM agent workflows: tasks, tools, decisions and hand-offs.",
+      "family": [
+        "Process graphs"
+      ],
+      "facets": {
+        "subject": [
+          "Behavior"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "None"
+        ],
+        "form": [
+          "Node-link graph"
+        ],
+        "layout": [
+          "Auto"
+        ],
+        "typing": [
+          "Typed nodes + edges"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Containers"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Edge statements"
+        ]
+      },
+      "status": "Stable",
+      "statusNote": "Stable keyword since v12.3.0 (added v12.0.0)",
+      "raw": [
+        "Behavior (LLM agent workflows)",
+        "Design",
+        "None",
+        "Node-link graph",
+        "Auto",
+        "Typed nodes + typed edges (sequence, reference, failure)",
+        "Directed",
+        "Containers (flow … end)",
+        "No",
+        "Edge statements"
+      ],
+      "tags": "llm agents ai workflow tools prompts multi-agent",
+      "doc": "agentflow",
+      "example": "agentflow TB\n  brief[\"Release brief\"]@{ shape: input }\n  flow writer[\"Drafting Agent\"]\n    draft[\"Draft the notes\"]@{ shape: task }\n    lookup[\"changelog_search\"]@{ shape: tool }\n    draft --> lookup\n  end\n  flow reviewer[\"Review Agent\"]\n    check[\"Check the claims\"]@{ shape: task }\n    ok[\"Accurate?\"]@{ shape: decision }\n    check --> ok\n  end\n  publish[\"Publish\"]@{ shape: action }\n  brief --> writer\n  writer --> reviewer\n  ok --> publish"
+    },
+    {
+      "id": "railroad",
+      "name": "Railroad",
+      "keyword": "railroad-ebnf-beta, railroad-abnf-beta, railroad-peg-beta, railroad-beta",
+      "use": "Grammar rules drawn as syntax tracks.",
+      "family": [
+        "Format specifications"
+      ],
+      "facets": {
+        "subject": [
+          "Grammar"
+        ],
+        "purpose": [
+          "Design/specify"
+        ],
+        "lineage": [
+          "BNF family"
+        ],
+        "form": [
+          "Track"
+        ],
+        "layout": [
+          "Fixed"
+        ],
+        "typing": [
+          "Typed nodes"
+        ],
+        "direction": [
+          "Directed"
+        ],
+        "nesting": [
+          "Flat"
+        ],
+        "quant": [
+          "No"
+        ],
+        "syntax": [
+          "Grammar rules"
+        ]
+      },
+      "status": "Beta",
+      "statusNote": "Beta (v11.16.0)",
+      "raw": [
+        "Grammar",
+        "Design/specify",
+        "BNF family (EBNF, ABNF, PEG)",
+        "Track",
+        "Fixed",
+        "Typed items (terminal, nonterminal)",
+        "Directed (reading order)",
+        "Flat (one track per rule)",
+        "No",
+        "Grammar rules"
+      ],
+      "tags": "grammar syntax parser language ebnf bnf rules",
+      "doc": "railroad",
+      "example": "railroad-ebnf-beta\ntitle \"Identifier\"\nidentifier = letter , { letter | digit } ;\nletter = \"a\" | \"b\" | \"c\" ;\ndigit = \"0\" | \"1\" | \"2\" ;"
+    }
+  ],
+  "docBase": "https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/docs/syntax/"
+}
