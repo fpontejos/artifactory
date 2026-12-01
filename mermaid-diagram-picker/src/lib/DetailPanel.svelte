@@ -5,7 +5,6 @@
   import CompareTable from "./CompareTable.svelte";
   import Glyph from "./Glyph.svelte";
   import Preview from "./Preview.svelte";
-  import { MERMAID_VERSION } from "./mermaid";
   import { ui, select, type Scored } from "./state.svelte";
 
   let { s, order }: { s: Scored; order: string[] } = $props();
@@ -102,16 +101,13 @@
   {#if tab === "preview"}
     <div class="pane" id="pane-preview" role="tabpanel" aria-labelledby="tab-preview">
       <Preview {code} plugin={t.status === "External plugin"} />
-      {#if edited}<p class="note">Showing your edited source. <button type="button" class="link" onclick={() => delete ui.edits[t.id]}>Reset to the example</button></p>{/if}
+      {#if edited}<p class="note">Edited source. <button type="button" class="link" onclick={() => delete ui.edits[t.id]}>Reset to the example</button></p>{/if}
     </div>
   {:else if tab === "source"}
     <div class="pane" id="pane-source" role="tabpanel" aria-labelledby="tab-source">
       <label for="src" class="sr-only">Mermaid source for {t.name}</label>
       <textarea id="src" spellcheck="false" value={code} oninput={(e) => (ui.edits[t.id] = e.currentTarget.value)}></textarea>
-      <p class="note">
-        Edits show in the Preview tab. Wrap the source in a <code>```mermaid</code> fence for Markdown.
-        {#if edited}<button type="button" class="link" onclick={() => delete ui.edits[t.id]}>Reset to the example</button>{/if}
-      </p>
+      {#if edited}<p class="note"><button type="button" class="link" onclick={() => delete ui.edits[t.id]}>Reset to the example</button></p>{/if}
     </div>
   {:else}
     <div class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details">
@@ -121,7 +117,7 @@
   {/if}
 
   <p class="srcnote">
-    Syntax reference: <a href="{DOC_BASE}{t.doc}.md">docs/syntax/{t.doc}.md</a>. The example is adapted from Mermaid's docs; the preview draws with Mermaid {MERMAID_VERSION} from jsDelivr.
+    <a href="{DOC_BASE}{t.doc}.md">Syntax reference</a>
   </p>
 </article>
 
@@ -302,9 +298,6 @@
     font-size: 13px;
     color: var(--muted);
     margin: 6px 0 0;
-  }
-  .note code {
-    font-family: var(--face-mono);
   }
   .srcnote {
     margin-top: 20px;

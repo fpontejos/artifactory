@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { renderDiagram, MERMAID_VERSION } from "./mermaid";
+  import { renderDiagram } from "./mermaid";
 
   let { code, plugin = false }: { code: string; plugin?: boolean } = $props();
 
@@ -56,11 +56,11 @@
 
 <div class="pv" aria-busy={busy}>
   {#if plugin}
-    <p class="msg">ZenUML is not in Mermaid's core bundle, so this page can't draw it. Load <code>@mermaid-js/mermaid-zenuml</code> and call <code>mermaid.registerExternalDiagrams</code> to render this source.</p>
+    <p class="msg">Can't render: external plugin</p>
   {:else if svg}
     <div class="svg" class:stale={!!error || busy}>{@html svg}</div>
   {:else if !error}
-    <p class="msg">Loading the Mermaid {MERMAID_VERSION} renderer…</p>
+    <p class="msg">Loading…</p>
   {/if}
   {#if error && !plugin}
     <p class="err" role="status"><strong>Can't render:</strong> {error.split("\n").slice(0, 4).join(" ")}</p>
@@ -105,11 +105,6 @@
     border-radius: 4px;
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     font-size: 14px;
-    overflow-wrap: anywhere;
-  }
-  code {
-    font-family: var(--face-mono);
-    font-size: 0.9em;
     overflow-wrap: anywhere;
   }
 </style>

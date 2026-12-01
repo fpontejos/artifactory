@@ -26,7 +26,6 @@
   <button type="button" class="morebtn" aria-expanded={ui.more} onclick={() => (ui.more = !ui.more)}>
     {ui.more ? "Fewer questions" : `${MORE_COUNT} more questions`}
   </button>
-  <p class="hint">Pick several answers in one question to widen; answers across questions narrow. Numbers show how many types each answer leaves.</p>
 </aside>
 
 <style>
@@ -128,10 +127,5 @@
     font: inherit;
     font-size: 14px;
     cursor: pointer;
-  }
-  .hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 10px 0 0;
   }
 </style>

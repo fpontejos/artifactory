@@ -19,10 +19,10 @@ export function loadMermaid(): Promise<Mermaid> {
     const s = document.createElement("script");
     s.src = SRC;
     s.async = true;
-    s.onload = () => (w.mermaid ? resolve(w.mermaid) : reject(new Error("Mermaid did not initialise")));
+    s.onload = () => (w.mermaid ? resolve(w.mermaid) : reject(new Error("Renderer unavailable")));
     s.onerror = () => {
       loading = null;
-      reject(new Error("Could not load the Mermaid renderer from jsDelivr"));
+      reject(new Error("Renderer didn't load"));
     };
     document.head.appendChild(s);
   });

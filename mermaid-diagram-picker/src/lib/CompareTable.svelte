@@ -36,7 +36,7 @@
 </script>
 
 <h3>Facets, compared with the {t.family.join(" and ")} family</h3>
-<p class="note top"><i class="sw same"></i>same as {t.name}, with any added detail <i class="sw diff"></i>differs. Click a column name to open that type.</p>
+<p class="note top"><i class="sw same"></i>same as {t.name} <i class="sw diff"></i>differs</p>
 <div class="scroll cmpwrap">
   <table class="cmp data-table">
     <thead>
@@ -64,7 +64,7 @@
             {#if ci === 0 || diff}
               <td class:self={ci === 0} class:diff>{cell(x, r.i)}</td>
             {:else}
-              <td class="same" title="Same as {t.name}: {cell(x, r.i)}"><span class="sr-only">Same as {t.name}</span>{clarify(x, r)}</td>
+              <td class="same" title={cell(x, r.i)}><span class="sr-only">Same as {t.name}</span>{clarify(x, r)}</td>
             {/if}
           {/each}
         </tr>

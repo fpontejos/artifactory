@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { TYPES, TAXONOMY_VERSION } from "./lib/types";
+  import { TYPES } from "./lib/types";
   import Filters from "./lib/Filters.svelte";
   import Guided from "./lib/Guided.svelte";
   import AnswerBar from "./lib/AnswerBar.svelte";
@@ -39,7 +39,6 @@
       <button type="button" role="tab" aria-selected={ui.mode === "browse"} class:on={ui.mode === "browse"} onclick={() => (ui.mode = "browse")}>Browse all</button>
     </div>
   </header>
-  <p class="lede">Find the right one of Mermaid {TAXONOMY_VERSION}'s {TYPES.length} diagram types: answer a few questions or browse. Pick a type to see it drawn and copy its source.</p>
 
   <div class="shell">
     <div class="left">
@@ -53,7 +52,7 @@
     <main class="mid">
       <div class="rhead">
         <h2 class="rh">{headline}</h2>
-        {#if matches.length < TYPES.length}<span class="legend"><i class="k0"></i>fits <i class="k1"></i>misses one answer</span>{/if}
+        {#if matches.length < TYPES.length}<span class="legend"><i class="k0"></i>fits <i class="k1"></i>misses one</span>{/if}
       </div>
       <TypeGrid {scored} matches={matches.length} compact={ui.mode === "guide"} />
     </main>
@@ -78,6 +77,7 @@
     align-items: center;
     justify-content: space-between;
     padding-top: clamp(18px, 2.6vw, 30px);
+    margin-bottom: 18px;
   }
   h1 {
     font-family: var(--face-display);
@@ -109,11 +109,6 @@
     background: var(--bg);
     color: var(--ink);
     box-shadow: 0 1px 3px color-mix(in srgb, #000 12%, transparent);
-  }
-  .lede {
-    margin: 8px 0 20px;
-    max-width: 70ch;
-    color: var(--muted);
   }
   .shell {
     display: grid;
@@ -155,12 +150,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-right: 4px;
-  }
-  .open .lede {
-    display: none;
-  }
-  .open .top {
-    margin-bottom: 18px;
   }
   .left {
     display: grid;

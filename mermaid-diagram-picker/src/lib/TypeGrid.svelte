@@ -9,7 +9,7 @@
 
 <section class="results" class:compact class:neutral={matches === scored.length} aria-label="Diagram types">
   {#if matches === 0 && !compact}
-    <p class="empty">Nothing satisfies every answer. Types that miss by one answer are outlined; remove an answer or <button type="button" class="link" onclick={clearAll}>clear all</button>.</p>
+    <p class="empty">Nothing fits. <button type="button" class="link" onclick={clearAll}>Clear all</button></p>
   {/if}
   <div class="fams">
     {#each FAMILIES as fam (fam)}

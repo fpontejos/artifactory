@@ -57,7 +57,6 @@ export const TYPES: DiagramType[] = types.map((t) => ({
 }));
 
 export const MORE_COUNT = FACETS.filter((f) => f.more).length;
-export const TAXONOMY_VERSION: string = data.mermaidVersion;
 export const RAW_ORDER = data.rawOrder as FacetKey[];
 
 export function valuesOf(t: DiagramType, key: FacetKey): string[] {

@@ -52,7 +52,7 @@
       <button type="button" class="solid" onclick={() => (ui.step = steps.length)}>See {matches.length} result{matches.length === 1 ? "" : "s"}</button>
     </div>
   {:else}
-    <p class="count">{matches.length ? "Your shortlist" : "Nothing fits every answer; closest types"}</p>
+    <p class="count">{matches.length ? "Your shortlist" : "Closest types"}</p>
     <h2>{matches.length === 1 ? "One type fits" : matches.length ? `${matches.length} types fit` : `${near.length} miss by one answer`}</h2>
     <ul class="short">
       {#each shortlist.slice(0, 12) as s (s.t.id)}
@@ -61,11 +61,11 @@
         </li>
       {/each}
     </ul>
-    {#if shortlist.length > 12}<p class="more">{shortlist.length - 12} more are lit in the grid.</p>{/if}
+    {#if shortlist.length > 12}<p class="more">+{shortlist.length - 12} more</p>{/if}
     <div class="foot">
       <button type="button" class="ghost" onclick={() => (ui.step = 0)}>Change answers</button>
       <span class="flex-1"></span>
-      <button type="button" class="solid" onclick={refine}>Refine with {MORE_COUNT} more questions</button>
+      <button type="button" class="solid" onclick={refine}>{MORE_COUNT} more questions</button>
     </div>
   {/if}
 </section>
