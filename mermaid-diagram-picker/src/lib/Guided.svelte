@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FACETS, VALUE_HINTS, facetLabel } from "./types";
+  import { FACETS, MORE_COUNT, VALUE_HINTS, facetLabel } from "./types";
   import Glyph from "./Glyph.svelte";
   import TypeRow from "./TypeRow.svelte";
   import { ui, count, type Scored } from "./state.svelte";
@@ -65,7 +65,7 @@
     <div class="foot">
       <button type="button" class="ghost" onclick={() => (ui.step = 0)}>Change answers</button>
       <span class="flex-1"></span>
-      <button type="button" class="solid" onclick={refine}>Refine with 6 more questions</button>
+      <button type="button" class="solid" onclick={refine}>Refine with {MORE_COUNT} more questions</button>
     </div>
   {/if}
 </section>

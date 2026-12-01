@@ -5,6 +5,7 @@
   import CompareTable from "./CompareTable.svelte";
   import Glyph from "./Glyph.svelte";
   import Preview from "./Preview.svelte";
+  import { MERMAID_VERSION } from "./mermaid";
   import { ui, select, type Scored } from "./state.svelte";
 
   let { s, order }: { s: Scored; order: string[] } = $props();
@@ -120,7 +121,7 @@
   {/if}
 
   <p class="srcnote">
-    Syntax reference: <a href="{DOC_BASE}{t.doc}.md">docs/syntax/{t.doc}.md</a>. The example is adapted from Mermaid's docs; the preview draws with Mermaid 12.3.0 from jsDelivr.
+    Syntax reference: <a href="{DOC_BASE}{t.doc}.md">docs/syntax/{t.doc}.md</a>. The example is adapted from Mermaid's docs; the preview draws with Mermaid {MERMAID_VERSION} from jsDelivr.
   </p>
 </article>
 

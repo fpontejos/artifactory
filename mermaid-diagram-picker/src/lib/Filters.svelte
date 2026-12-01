@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FACETS } from "./types";
+  import { FACETS, MORE_COUNT } from "./types";
   import Glyph from "./Glyph.svelte";
   import { ui, count, toggle } from "./state.svelte";
 </script>
@@ -24,7 +24,7 @@
     </details>
   {/each}
   <button type="button" class="morebtn" aria-expanded={ui.more} onclick={() => (ui.more = !ui.more)}>
-    {ui.more ? "Fewer questions" : "6 more questions"}
+    {ui.more ? "Fewer questions" : `${MORE_COUNT} more questions`}
   </button>
   <p class="hint">Pick several answers in one question to widen; answers across questions narrow. Numbers show how many types each answer leaves.</p>
 </aside>
