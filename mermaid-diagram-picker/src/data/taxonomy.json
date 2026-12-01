@@ -42,7 +42,7 @@
         "Report data"
       ],
       "hints": {
-        "Design/specify": "pin down how something must be built",
+        "Design/specify": "specify how something is built",
         "Explain": "help someone understand",
         "Plan/track": "schedule and follow progress",
         "Analyze/decide": "compare, prioritise or find causes",
@@ -68,7 +68,7 @@
       ],
       "hints": {
         "Node-link graph": "boxes joined by lines",
-        "Lifeline/sequence": "participants with messages down the page",
+        "Lifeline/sequence": "participants and their messages",
         "Lanes": "rows or columns per actor",
         "Time axis": "laid along dates or order",
         "Cartesian chart": "x and y axes",
@@ -233,7 +233,7 @@
       "id": "flowchart",
       "name": "Flowchart",
       "keyword": "flowchart, graph",
-      "use": "Steps, decisions and branches of a process, or any boxes-and-arrows graph.",
+      "use": "Steps, decisions and branches of a process.",
       "family": [
         "Process graphs"
       ],
@@ -330,7 +330,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.16.0)",
+      "statusNote": "Beta",
       "raw": [
         "Behavior (handoffs)",
         "Explain",
@@ -506,7 +506,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable; some features in development",
+      "statusNote": "Stable",
       "raw": [
         "Behavior",
         "Design",
@@ -914,7 +914,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v12.0.0)",
+      "statusNote": "Beta",
       "raw": [
         "Behavior (functional scope)",
         "Design",
@@ -1031,7 +1031,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable (no beta flag in current docs; historically experimental)",
+      "statusNote": "Stable",
       "raw": [
         "Structure (software architecture)",
         "Design",
@@ -1206,7 +1206,7 @@
         ]
       },
       "status": "External plugin",
-      "statusNote": "External plugin (@mermaid-js/mermaid-zenuml)",
+      "statusNote": "External plugin",
       "raw": [
         "Interaction",
         "Design",
@@ -1264,7 +1264,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable (v10.3.0); -beta alias kept",
+      "statusNote": "Stable",
       "raw": [
         "Quantity (flows)",
         "Report data",
@@ -1322,7 +1322,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable; -beta alias kept",
+      "statusNote": "Stable",
       "raw": [
         "Quantity (series)",
         "Report data",
@@ -1382,7 +1382,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable; -beta alias kept",
+      "statusNote": "Stable",
       "raw": [
         "Structure (system blocks)",
         "Explain",
@@ -1440,7 +1440,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable (v11.0.0); -beta alias kept",
+      "statusNote": "Stable",
       "raw": [
         "Structure (data format)",
         "Design/specify",
@@ -1557,7 +1557,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.1.0)",
+      "statusNote": "Beta",
       "raw": [
         "Structure (cloud/infrastructure)",
         "Design",
@@ -1615,7 +1615,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.6.0)",
+      "statusNote": "Beta",
       "raw": [
         "Quantity (multi-attribute)",
         "Analyze/decide",
@@ -1675,7 +1675,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable, no beta flag (v11.15.0)",
+      "statusNote": "Stable",
       "raw": [
         "Behavior (event-sourced information flow)",
         "Design",
@@ -1735,7 +1735,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta keyword in docs; plain keyword accepted",
+      "statusNote": "Beta",
       "raw": [
         "Quantity + Hierarchy",
         "Report data",
@@ -1756,7 +1756,7 @@
       "id": "venn",
       "name": "Venn",
       "keyword": "venn-beta",
-      "use": "Overlapping sets and what their intersections mean.",
+      "use": "Overlapping sets and their intersections.",
       "family": [
         "Analysis frameworks"
       ],
@@ -1793,7 +1793,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.12.3)",
+      "statusNote": "Beta",
       "raw": [
         "Structure (set relationships)",
         "Explain",
@@ -1852,7 +1852,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta keyword in docs (v11.12.3); plain keyword accepted",
+      "statusNote": "Beta",
       "raw": [
         "Strategy (cause analysis)",
         "Analyze/decide",
@@ -1912,7 +1912,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.14.0)",
+      "statusNote": "Beta",
       "raw": [
         "Strategy (value chain evolution)",
         "Analyze/decide",
@@ -1970,7 +1970,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.16.0)",
+      "statusNote": "Beta",
       "raw": [
         "Strategy (decision context)",
         "Analyze/decide",
@@ -2028,7 +2028,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.14.0)",
+      "statusNote": "Beta",
       "raw": [
         "Hierarchy (files/directories)",
         "Explain",
@@ -2086,7 +2086,7 @@
         ]
       },
       "status": "Stable",
-      "statusNote": "Stable keyword since v12.3.0 (added v12.0.0)",
+      "statusNote": "Stable",
       "raw": [
         "Behavior (LLM agent workflows)",
         "Design",
@@ -2144,7 +2144,7 @@
         ]
       },
       "status": "Beta",
-      "statusNote": "Beta (v11.16.0)",
+      "statusNote": "Beta",
       "raw": [
         "Grammar",
         "Design/specify",
