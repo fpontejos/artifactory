@@ -1,0 +1,10 @@
+# Netlify build for the artifactory-apps site.
+# Builds the landing page, then each artifact listed in landing/src/artifacts.json
+# into landing/dist/<slug>/.
+[build]
+  base = "landing"
+  command = "npm run build:site"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
