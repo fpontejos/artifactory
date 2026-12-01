@@ -120,14 +120,14 @@
         "SysML",
         "ER",
         "C4 model",
-        "Event Modeling",
+        "Event modeling",
         "Wardley mapping",
         "Cynefin",
         "Ishikawa",
         "Venn",
         "BNF family",
         "Git",
-        "Agile/Kanban",
+        "Agile/kanban",
         "CX journey mapping"
       ],
       "more": true,
@@ -1473,7 +1473,7 @@
           "Plan/track"
         ],
         "lineage": [
-          "Agile/Kanban"
+          "Agile/kanban"
         ],
         "form": [
           "Grid/columns"
@@ -1502,7 +1502,7 @@
       "raw": [
         "Work tracking",
         "Plan/track",
-        "Agile/Kanban",
+        "Agile/kanban",
         "Grid/columns",
         "Fixed",
         "Typed items (assignee, ticket, priority)",
@@ -1648,7 +1648,7 @@
           "Design/specify"
         ],
         "lineage": [
-          "Event Modeling"
+          "Event modeling"
         ],
         "form": [
           "Lanes",
@@ -1679,7 +1679,7 @@
       "raw": [
         "Behavior (event-sourced information flow)",
         "Design",
-        "Event Modeling",
+        "Event modeling",
         "Lanes + time axis",
         "Fixed",
         "Typed nodes (ui, cmd, evt, read model)",
