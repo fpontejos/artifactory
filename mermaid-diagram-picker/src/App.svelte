@@ -40,7 +40,7 @@
         <button type="button" role="tab" aria-selected={ui.mode === "guide"} class:on={ui.mode === "guide"} onclick={() => (ui.mode = "guide")}>Guide me</button>
         <button type="button" role="tab" aria-selected={ui.mode === "browse"} class:on={ui.mode === "browse"} onclick={() => (ui.mode = "browse")}>Browse all</button>
       </div>
-      <a class="home" href="https://artifactory-apps.netlify.app/" aria-label="Back to all apps" title="Back to all apps">
+      <a class="home" href="/" aria-label="Back to all apps" title="Back to all apps">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
         </svg>
