@@ -1,8 +1,8 @@
 <script lang="ts">
   import { FACETS, VALUE_HINTS, facetLabel } from "./types";
   import Glyph from "./Glyph.svelte";
-  import Badge from "./Badge.svelte";
-  import { ui, count, select, type Scored } from "./state.svelte";
+  import TypeRow from "./TypeRow.svelte";
+  import { ui, count, type Scored } from "./state.svelte";
 
   let { matches, near }: { matches: Scored[]; near: Scored[] } = $props();
 
@@ -57,11 +57,7 @@
     <ul class="short">
       {#each shortlist.slice(0, 12) as s (s.t.id)}
         <li>
-          <button type="button" class:cur={ui.selected === s.t.id} onclick={() => select(s.t.id)}>
-            <Glyph form={s.t.f.form[0]} size={26} />
-            <span class="nm">{s.t.name}<Badge status={s.t.status} size="sm" /></span>
-            <span class="us">{s.t.use}{#if s.level === 1} · differs on {facetLabel(s.m[0]).toLowerCase()}{/if}</span>
-          </button>
+          <TypeRow t={s.t} lit current={ui.selected === s.t.id} note={s.level === 1 ? ` · differs on ${facetLabel(s.m[0]).toLowerCase()}` : undefined} />
         </li>
       {/each}
     </ul>
@@ -212,40 +208,6 @@
     padding: 0;
     display: grid;
     gap: 4px;
-  }
-  .short button {
-    --glyph-fill: var(--accent);
-    width: 100%;
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 0 12px;
-    align-items: center;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .short button:hover {
-    border-color: var(--line-strong);
-  }
-  .short button.cur {
-    background: var(--sel-bg);
-    color: var(--sel-ink);
-  }
-  .nm {
-    font-weight: 600;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .us {
-    grid-column: 2;
-    font-size: 14px;
-    opacity: 0.8;
   }
   .more {
     margin: 8px 0 0;

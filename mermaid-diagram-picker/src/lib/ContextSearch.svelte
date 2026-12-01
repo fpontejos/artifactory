@@ -1,8 +1,7 @@
 <script lang="ts">
   import { TYPES } from "./types";
-  import Glyph from "./Glyph.svelte";
-  import Badge from "./Badge.svelte";
-  import { ui, words, relevance, misses, select } from "./state.svelte";
+  import TypeRow from "./TypeRow.svelte";
+  import { ui, words, relevance, misses } from "./state.svelte";
 
   const EXAMPLES = ["database schema", "login API calls", "release schedule", "root cause of an outage", "cloud infrastructure", "folder structure", "budget breakdown", "order status lifecycle"];
 
@@ -30,11 +29,7 @@
     <ol class="hits">
       {#each ranked as h, i (h.t.id)}
         <li>
-          <button type="button" class:top={i === 0} onclick={() => select(h.t.id)}>
-            <Glyph form={h.t.f.form[0]} size={22} />
-            <span class="nm">{h.t.name}<Badge status={h.t.status} size="sm" /></span>
-            <span class="us">{h.t.use}{#if !h.fits}<em> · differs from your answers</em>{/if}</span>
-          </button>
+          <TypeRow t={h.t} dense lit={i === 0} note={h.fits ? undefined : " · differs from your answers"} />
         </li>
       {/each}
     </ol>
@@ -90,43 +85,6 @@
     padding: 0;
     display: grid;
     gap: 4px;
-  }
-  .hits button {
-    --glyph-fill: var(--panel);
-    width: 100%;
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 0 10px;
-    align-items: center;
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .hits button.top {
-    --glyph-fill: var(--accent);
-    border-color: var(--line-strong);
-  }
-  .hits button:hover {
-    border-color: var(--line-strong);
-  }
-  .nm {
-    font-weight: 600;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .us {
-    grid-column: 2;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  em {
-    font-style: normal;
   }
   .none {
     margin: 0;
