@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /* Same palette and faces as the artifacts: Tailwind neutral, rose accent,
-   Schibsted Grotesk, JetBrains Mono. Dark follows the system setting. */
+   Schibsted Grotesk, JetBrains Mono. Light mode only. */
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --bg: #ffffff;
   --paper: #ffffff;
   --ink: var(--color-neutral-800);
@@ -13,17 +13,6 @@
   --accent: var(--color-rose-600);
   --face-body: "Schibsted Grotesk", system-ui, sans-serif;
   --face-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--color-neutral-950);
-    --paper: var(--color-neutral-900);
-    --ink: var(--color-neutral-200);
-    --muted: var(--color-neutral-400);
-    --line: var(--color-neutral-800);
-    --line-strong: var(--color-neutral-700);
-    --accent: var(--color-rose-400);
-  }
 }
 
 body {
