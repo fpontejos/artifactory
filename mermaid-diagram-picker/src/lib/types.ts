@@ -60,8 +60,6 @@ export const MORE_COUNT = FACETS.filter((f) => f.more).length;
 export const TAXONOMY_VERSION: string = data.mermaidVersion;
 export const RAW_ORDER = data.rawOrder as FacetKey[];
 
-export const TAGS: Record<string, string> = Object.fromEntries(types.map((t) => [t.id, t.tags]));
-
 export function valuesOf(t: DiagramType, key: FacetKey): string[] {
   return key === "status" ? [t.status] : t.f[key];
 }

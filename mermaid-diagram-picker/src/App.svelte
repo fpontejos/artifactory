@@ -2,7 +2,6 @@
   import { TYPES, TAXONOMY_VERSION } from "./lib/types";
   import Filters from "./lib/Filters.svelte";
   import Guided from "./lib/Guided.svelte";
-  import ContextSearch from "./lib/ContextSearch.svelte";
   import AnswerBar from "./lib/AnswerBar.svelte";
   import TypeGrid from "./lib/TypeGrid.svelte";
   import DetailPanel from "./lib/DetailPanel.svelte";
@@ -40,11 +39,10 @@
       <button type="button" role="tab" aria-selected={ui.mode === "browse"} class:on={ui.mode === "browse"} onclick={() => (ui.mode = "browse")}>Browse all</button>
     </div>
   </header>
-  <p class="lede">Find the right one of Mermaid {TAXONOMY_VERSION}'s {TYPES.length} diagram types: describe what you're modelling, answer a few questions, or browse. Pick a type to see it drawn and copy its source.</p>
+  <p class="lede">Find the right one of Mermaid {TAXONOMY_VERSION}'s {TYPES.length} diagram types: answer a few questions or browse. Pick a type to see it drawn and copy its source.</p>
 
   <div class="shell">
     <div class="left">
-      <ContextSearch />
       <AnswerBar />
       {#if ui.mode === "guide"}
         <Guided {matches} {near} />

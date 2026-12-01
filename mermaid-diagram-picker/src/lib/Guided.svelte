@@ -57,7 +57,7 @@
     <ul class="short">
       {#each shortlist.slice(0, 12) as s (s.t.id)}
         <li>
-          <TypeRow t={s.t} lit current={ui.selected === s.t.id} note={s.level === 1 ? ` · differs on ${facetLabel(s.m[0]).toLowerCase()}` : undefined} />
+          <TypeRow t={s.t} current={ui.selected === s.t.id} note={s.level === 1 ? ` · differs on ${facetLabel(s.m[0]).toLowerCase()}` : undefined} />
         </li>
       {/each}
     </ul>
