@@ -72,7 +72,7 @@
           {:else if S.problem === "badlink"}
             <strong>This link no longer works.</strong> It may have been replaced. Ask the organiser for a new one.
           {:else}
-            <strong>The club's data can't be reached.</strong> Check your connection; the app keeps trying while this page is open.
+            <strong>The club's data can't be reached.</strong> {S.problemWhy} The app keeps trying while this page is open.
           {/if}
         </p>
       {/if}
