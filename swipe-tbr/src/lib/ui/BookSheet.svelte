@@ -66,7 +66,7 @@
               <button type="button" aria-pressed={mark === "notNow"} disabled={!S.canAct} onclick={() => S.mark(book.id, mark === "notNow" ? null : "notNow")}>Not now</button>
               <button type="button" aria-pressed={mark === "yes"} disabled={!S.canAct} onclick={() => S.mark(book.id, mark === "yes" ? null : "yes")}>Yes</button>
             </span>
-            {#if mine && mine.via !== "none"}
+            {#if mine && mine.value !== null}
               <p class="t-sub py-1 text-center leading-[1.4]">{mine.text}{mark ? " Tap it again to clear." : ""}</p>
             {/if}
           {:else}

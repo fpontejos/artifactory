@@ -3,7 +3,7 @@ export type Mark = "yes" | "notNow";
 /** Where a mood or genre stands for one member. v4 sets it directly instead of cycling a chip. */
 export type Stance = "upFor" | "notNow";
 
-/** config/club */
+/** The club's settings, from the `_config` tab. */
 export interface Club {
   name: string;
   members: string[];
@@ -12,7 +12,7 @@ export interface Club {
   syncReport: { added: number; merged: number; uncertainMoods: number } | null;
 }
 
-/** books/{bookId} */
+/** One book: a row of the `_pool` tab. */
 export interface Book {
   id: string;
   title: string;
@@ -26,7 +26,7 @@ export interface Book {
   pickedAt: string;
 }
 
-/** prefs/{key}: everything one member has said. Nothing in it expires. */
+/** One member's row of the `_responses` tab: everything they have said. Nothing in it expires. */
 export interface Prefs {
   upFor: string[];
   notNow: string[];
