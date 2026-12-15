@@ -1,10 +1,10 @@
 // Prints the organiser link and the club link. Member links are listed in the app's Organiser
 // screen, which is opened with the organiser link.
-//   BM_SHEET_ID=... BM_SECRET=... node scripts/links.mjs https://your-site.netlify.app
+//   BM_SHEET_ID=... BM_SECRET=... node scripts/links.mjs https://your-site.netlify.app/swipe-tbr
 import crypto from "node:crypto";
 
 const { BM_SHEET_ID: sheet, BM_SECRET: secret } = process.env;
-const site = (process.argv[2] || "https://YOUR-SITE.netlify.app").replace(/\/+$/, "");
+const site = (process.argv[2] || "https://YOUR-SITE.netlify.app/swipe-tbr").replace(/\/+$/, "");
 if (!sheet || !secret) {
   console.error("Set BM_SHEET_ID and BM_SECRET to the same values as on Netlify.");
   process.exit(1);

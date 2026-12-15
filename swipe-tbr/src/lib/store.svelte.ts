@@ -83,7 +83,7 @@ class ApiError extends Error {
   }
 }
 async function api(action: string, body?: object): Promise<Raw> {
-  const res = await fetch("/api?do=" + action, {
+  const res = await fetch("/swipe-tbr/api?do=" + action, {
     method: body ? "POST" : "GET",
     headers: { authorization: "Bearer " + token, ...(body ? { "content-type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -237,7 +237,7 @@ class Store {
 
   /* ---------- links ---------- */
   linkFor(t: string): string {
-    return location.origin + "/#" + t;
+    return location.origin + location.pathname + "#" + t;
   }
   async loadLinks() {
     if (!this.isOwner || this.sample || !token) return;

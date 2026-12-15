@@ -6,7 +6,7 @@ import { calls, grid, tabs } from "./fake-sheets.mjs";
 const { default: handler, sign } = await import("../netlify/functions/api.mjs");
 const call = async (token, action, body) => {
   const res = await handler(
-    new Request("https://site.example/api?do=" + action, {
+    new Request("https://site.example/swipe-tbr/api?do=" + action, {
       method: body ? "POST" : "GET",
       headers: { authorization: "Bearer " + token, "content-type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,

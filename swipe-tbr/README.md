@@ -1,6 +1,6 @@
-# Swipe TBR on Netlify
+# Swipe TBR
 
-Swipe TBR as an ordinary website. The club's Google Sheet is the only store: members list books on
+Swipe TBR as an ordinary website, served at `/swipe-tbr/` on the artifactory-apps Netlify site. The club's Google Sheet is the only store: members list books on
 their own tabs, the pool and everyone's answers live on three tabs the app owns, and a server
 function stands between the browser and Google.
 
@@ -14,7 +14,7 @@ Nobody signs in. The link says who is looking.
 | Member link, one per tab | The whole app as that member | Answer books, set vibes and genres, read flags |
 | Organiser link | Organiser screen | Pick a book, change the pool cap, copy or replace member links, act as a member |
 
-A link is `https://your-site/#` followed by a 22-character code. The code is computed from
+A link is `https://your-site/swipe-tbr/#` followed by a 22-character code. The code is computed from
 `BM_SECRET`, the sheet ID and the tab's internal ID. No codes are stored anywhere.
 
 - Renaming a tab keeps its link. Run a sync afterwards, because the pool and the answers are stored by name.
@@ -44,10 +44,11 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
    API, create a service account, and add a JSON key. Note `client_email` and `private_key` from the
    key file.
 2. **Share the sheet** with the service account's email address as an Editor.
-3. **Netlify site.** Push this folder to a Git repository and import it in Netlify, or from this
-   folder run `npx netlify-cli deploy --build --prod`. Build settings come from `netlify.toml`.
-   Dragging the built folder into Netlify is not enough: the server function has to be deployed too.
-4. **Environment variables** on the site (scope: Functions):
+3. **Netlify site.** The app deploys with the artifactory-apps site, which builds from the
+   repository's root `netlify.toml`. `landing/src/artifacts.json` lists this folder; the site build
+   copies the page to `/swipe-tbr/` and the server function from `netlify/functions/` into the
+   site's functions, where it answers at `/swipe-tbr/api`.
+4. **Environment variables** on the artifactory-apps site (scope: Functions):
 
    | Name | Value |
    |---|---|
@@ -60,7 +61,7 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
 5. **Get your links.** With the same two values in your shell:
 
    ```
-   BM_SHEET_ID=... BM_SECRET=... npm run links -- https://your-site.netlify.app
+   BM_SHEET_ID=... BM_SECRET=... npm run links -- https://your-site.netlify.app/swipe-tbr
    ```
 
    Open the organiser link, then Organiser, Members to copy each member's link.
