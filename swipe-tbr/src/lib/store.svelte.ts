@@ -269,6 +269,35 @@ class Store {
     }
   }
 
+  /* ---------- sync ---------- */
+  syncing = $state(false);
+  /** Asks the server to fold the member tabs of the sheet into the pool. Any member may ask. */
+  async requestSync() {
+    if (this.syncing) return;
+    if (this.sample) return this.say("The sample club has no sheet to sync.");
+    if (!token || this.readOnly) return;
+    this.syncing = true;
+    try {
+      const r = await api("sync", {});
+      const n = (k: string) => Number(r[k]) || 0;
+      const parts = [L.plural(n("added"), "book") + " added"];
+      if (n("removed")) parts.push(`${n("removed")} removed`);
+      this.say(n("added") || n("removed") ? `Synced: ${parts.join(", ")}.` : "Synced. The pool was already up to date.");
+      await this.refresh();
+    } catch (e) {
+      const status = e instanceof ApiError ? e.status : 0;
+      this.say(
+        status === 429
+          ? "The sheet was synced less than a minute ago. Try again shortly."
+          : status === 401 || status === 403
+            ? "This link cannot request a sync."
+            : "The sync did not finish. Check your connection and try again.",
+      );
+    } finally {
+      this.syncing = false;
+    }
+  }
+
   /* ---------- organiser ---------- */
   private putBook(book: Book) {
     this.local("books", { ...this.books, [book.id]: book });

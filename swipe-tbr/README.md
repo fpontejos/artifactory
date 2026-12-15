@@ -32,9 +32,33 @@ Every tab whose name does not start with `_` is a member. The app owns these tab
 | `_pool` | `id`, `title`, `author`, `goodreadsUrl`, `genre`, `mood`, `note`, `listers` (JSON list of names), `status` (`active`, `picked`, `removed`), `pickedAt` |
 | `_responses` | `member`, `upFor`, `notNow`, `marks`, `read` (JSON), `updatedAt`. One row per member |
 
-Row 1 of each is a header. The sync (done by Claude in a chat with the Google Sheets connector)
-reads the member tabs and rewrites `_pool` and `_config`; it never touches `_responses`.
-The app writes `_responses`, the `status` and `pickedAt` columns of `_pool`, and `poolCap`.
+Row 1 of each is a header. A member tab has the columns `Title`, `Author`, `Goodreads link`,
+`Genre`, `Notes`, with books from row 2 down; only Title is required.
+
+## Sync
+
+"Request sync" in the app (Mine, the empty Pool, and Organiser) runs the sync in the server
+function. Any member link and the organiser link can request one; the club link cannot. At most
+one sync runs per minute.
+
+A sync reads the first `poolCap` books of every member tab and rewrites `_pool` and four keys of
+`_config` (`lastSync`, `added`, `merged`, `uncertainMoods`). It never touches `_responses`.
+
+- **Same book, several members:** rows merge into one book with several listers when they share a
+  Goodreads book number, or the same title and author ignoring case, accents, punctuation and a
+  leading "The". A title with a subtitle ("Dune: Book One") joins the plain title ("Dune") by the
+  same author.
+- **Books already in the pool** keep their row, id, title, genre, mood, status and picked date.
+  Their listers and note are refreshed from the tabs.
+- **New books** get the id `gr<number>` from the Goodreads link, or `t-<title>-<author>` without
+  one. Genre comes from the member's Genre column when it names one of the app's genres (common
+  short forms such as "Sci-fi" are recognised), otherwise "Other". Mood is the genre's usual mood,
+  and every new book is counted in `uncertainMoods`. Correct a genre or mood by hand in `_pool`;
+  later syncs keep it.
+- **Books nobody lists any more** get the status `removed`. Their row and id stay, so answers
+  return if the book is listed again.
+
+The app also writes `_responses`, the `status` and `pickedAt` columns of `_pool`, and `poolCap`.
 
 Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accordingly.
 

@@ -16,6 +16,19 @@ export const tabs = [
   { sheetId: 92, title: "_responses" },
 ];
 export const grid = {
+  Ana: [
+    ["Title", "Author", "Goodreads link", "Genre", "Notes"],
+    ["Piranesi", "Susanna Clarke", "https://www.goodreads.com/book/show/1", "", "Short and strange."],
+    ["Klara and the Sun", "Kazuo Ishiguro", "https://www.goodreads.com/book/show/5-klara?from_search=true", "Sci-fi", ""],
+    ["Dune", "Frank Herbert", "https://www.goodreads.com/book/show/2", "", ""],
+    ["", "", "", "", "a row with no title is skipped"],
+  ],
+  Ben: [
+    ["Title", "Author", "Goodreads link", "Genre", "Notes"],
+    ["the hitchhiker's guide to the galaxy", "douglas adams", "", "", ""],
+    ["Dune: Book One", "Frank Herbert", "https://www.goodreads.com/book/show/99", "", "The first one."],
+    ["Olive Kitteridge", "Elizabeth Strout", "", "", "No link."],
+  ],
   _config: [["key", "value"], ["name", "Test club"], ["poolCap", 30], ["added", 2], ["merged", 0], ["uncertainMoods", 0]],
   _pool: [
     ["id", "title", "author", "goodreadsUrl", "genre", "mood", "note", "listers", "status", "pickedAt"],
@@ -35,7 +48,13 @@ globalThis.fetch = async (url, init = {}) => {
   calls.push(`${init.method || "GET"} ${path}`);
   if (path === "") return ok({ sheets: tabs.map((properties) => ({ properties })) });
   if (path === "/values:batchGet")
-    return ok({ valueRanges: u.searchParams.getAll("ranges").map((r) => ({ values: grid[r.split("!")[0]] })) });
+    return ok({
+      valueRanges: u.searchParams.getAll("ranges").map((r) => {
+        const [, tab, from, to] = r.match(/^'?(.*?)'?![A-Z](\d*):[A-Z](\d*)$/);
+        const rows = grid[tab.replace(/''/g, "'")] ?? [];
+        return { values: rows.slice(Number(from || 1) - 1, to ? Number(to) : rows.length) };
+      }),
+    });
   const m = path.match(/^\/values\/(\w+)!([A-Z])(\d*):([A-Z])(\d*)(:append)?$/);
   assert.ok(m, "unexpected path " + path);
   const [, tab, c1, r1, , , isAppend] = m;
@@ -43,10 +62,11 @@ globalThis.fetch = async (url, init = {}) => {
   assert.equal(u.searchParams.get("valueInputOption"), "RAW");
   const { values } = JSON.parse(init.body);
   if (isAppend) grid[tab].push(values[0]);
-  else {
-    const row = (grid[tab][Number(r1) - 1] ??= []);
-    values[0].forEach((v, i) => (row[col(c1) + i] = v));
-  }
+  else
+    values.forEach((cells, n) => {
+      const row = (grid[tab][Number(r1) - 1 + n] ??= []);
+      cells.forEach((v, i) => v !== null && (row[col(c1) + i] = v));
+    });
   return ok({});
 };
 
