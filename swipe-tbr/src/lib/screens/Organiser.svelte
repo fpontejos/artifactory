@@ -140,7 +140,7 @@
       </dl>
       <p class="t-cap">
         A sync reads every member's tab and updates the pool. Answers and read flags are kept. Members can request one too.
-        New books get their genre's usual mood; correct a mood or genre in the sheet's _pool tab and later syncs keep it.
+        Correct a mood or genre in the sheet's _pool tab and later syncs keep it.
       </p>
       <SyncButton primary />
     </div>

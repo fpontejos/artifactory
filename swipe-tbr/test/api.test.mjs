@@ -1,7 +1,7 @@
 // Runs the server function against an in-memory stand-in for the Google Sheets API.
 // No network and no real credentials: node test/api.test.mjs
 import assert from "node:assert/strict";
-import { calls, grid, tabs } from "./fake-sheets.mjs";
+import { calls, claude, grid, tabs } from "./fake-sheets.mjs";
 
 const { default: handler, sign } = await import("../netlify/functions/api.mjs");
 const call = async (token, action, body) => {
@@ -93,6 +93,23 @@ grid._config.find((x) => x[0] === "lastSync")[1] = "2026-01-01T00:00:00.000Z";
 grid.Ben.push(["piranesi", "Susanna Clarke", "", "", ""]);
 r = await call(org, "sync", {});
 assert.deepEqual([r.body.added, grid._pool[1][7], grid._pool[1][8], grid._pool.length], [0, '["Ben"]', "active", 6]);
+
+// With an API key, Claude sets genre and mood of new books; a genre the member typed stands
+process.env.ANTHROPIC_API_KEY = "test-key";
+grid._config.find((x) => x[0] === "lastSync")[1] = "2026-01-01T00:00:00.000Z";
+grid.Ana.push(["Hamnet", "Maggie O'Farrell", "https://www.goodreads.com/book/show/7", "", ""], ["The Road", "Cormac McCarthy", "", "sci-fi", ""]);
+claude.books = [
+  { index: 0, genre: "Historical fiction", mood: "heavy", mood_confident: true },
+  { index: 1, genre: "Literary fiction", mood: "tense", mood_confident: false },
+];
+r = await call(org, "sync", {});
+assert.deepEqual([r.body.added, r.body.uncertainMoods], [2, 1]);
+assert.deepEqual(grid._pool[6].slice(0, 6), ["gr7", "Hamnet", "Maggie O'Farrell", "https://www.goodreads.com/book/show/7", "Historical fiction", "heavy"]);
+assert.deepEqual(grid._pool[7].slice(4, 6), ["Science fiction", "tense"]);
+assert.equal(claude.requests.length, 1);
+assert.equal(claude.requests[0].output_config.format.type, "json_schema");
+assert.deepEqual(JSON.parse(claude.requests[0].messages[0].content)[1], { index: 1, title: "The Road", author: "Cormac McCarthy", member_genre: "sci-fi" });
+delete process.env.ANTHROPIC_API_KEY;
 
 // A renamed tab keeps its link; a new tab gets one at once
 tabs[1].title = "Benedict";

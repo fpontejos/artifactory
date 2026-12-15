@@ -38,11 +38,25 @@ export const grid = {
   _responses: [["member", "upFor", "notNow", "marks", "read", "updatedAt"]],
 };
 export const calls = [];
+/** What the stand-in for the Claude API answers with, and the requests it received. */
+export const claude = { requests: [], books: [] };
 const col = (c) => c.charCodeAt(0) - 65;
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url);
   const ok = (body) => new Response(JSON.stringify(body), { status: 200 });
   if (u.host === "oauth2.googleapis.com") return ok({ access_token: "tok", expires_in: 3600 });
+  if (u.host === "api.anthropic.com") {
+    const body = JSON.parse(init.body ?? (await url.text?.()) ?? "{}");
+    claude.requests.push(body);
+    return new Response(
+      JSON.stringify({
+        id: "msg_test", type: "message", role: "assistant", model: body.model, stop_reason: "end_turn", stop_sequence: null,
+        content: [{ type: "text", text: JSON.stringify({ books: claude.books }) }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    );
+  }
   assert.equal(init.headers.authorization, "Bearer tok");
   const path = decodeURIComponent(u.pathname.replace("/v4/spreadsheets/sheet123", ""));
   calls.push(`${init.method || "GET"} ${path}`);

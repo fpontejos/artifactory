@@ -3,7 +3,8 @@
 // Each artifact lives in ../<slug> and writes dist/index.html on `npm run build`.
 // An artifact's server functions (../<slug>/netlify/functions/*) are copied to
 // netlify/functions/<slug>-<file>, the site's functions directory. Each function sets its
-// own address with `config.path`, under /<slug>/.
+// own address with `config.path`, under /<slug>/. Netlify bundles the copies from this folder, so
+// npm packages a function imports must also be dependencies in this folder's package.json.
 import { execSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";

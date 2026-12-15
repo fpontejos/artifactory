@@ -52,11 +52,19 @@ A sync reads the first `poolCap` books of every member tab and rewrites `_pool` 
   Their listers and note are refreshed from the tabs.
 - **New books** get the id `gr<number>` from the Goodreads link, or `t-<title>-<author>` without
   one. Genre comes from the member's Genre column when it names one of the app's genres (common
-  short forms such as "Sci-fi" are recognised), otherwise "Other". Mood is the genre's usual mood,
-  and every new book is counted in `uncertainMoods`. Correct a genre or mood by hand in `_pool`;
-  later syncs keep it.
+  short forms such as "Sci-fi" are recognised). Claude sets the mood, and the genre when the member
+  typed none; books whose mood Claude is unsure of are counted in `uncertainMoods`. Correct a
+  genre or mood by hand in `_pool`; later syncs keep it.
+- **Without Claude** (no `ANTHROPIC_API_KEY`, or the request fails) the sync still completes: an
+  untyped genre becomes "Other", the mood is the genre's usual mood, and every new book is counted
+  in `uncertainMoods`.
 - **Books nobody lists any more** get the status `removed`. Their row and id stay, so answers
   return if the book is listed again.
+
+The request to Claude carries only the title, author and typed genre of books new to the pool, at
+most 60 per sync, and asks for a structured output: one genre from the app's list, one of the four
+moods, and whether the mood is confident. Its packages (`@anthropic-ai/sdk`, `zod`) are listed in
+`landing/package.json` as well, because Netlify bundles the function from the `landing` folder.
 
 The app also writes `_responses`, the `status` and `pickedAt` columns of `_pool`, and `poolCap`.
 
@@ -80,6 +88,8 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
    | `TBR_SECRET` | A long random string, for example from `openssl rand -base64 32` |
    | `GOOGLE_CLIENT_EMAIL` | `client_email` from the key file |
    | `GOOGLE_PRIVATE_KEY` | `private_key` from the key file, including the BEGIN and END lines |
+   | `ANTHROPIC_API_KEY` | Optional. A Claude API key from <https://platform.claude.com>; lets the sync ask Claude for the genre and mood of new books |
+   | `TBR_MODEL` | Optional. The Claude model the sync uses; `claude-opus-5-5` when unset |
 
    Redeploy after setting them.
 5. **Get your links.** With the same two values in your shell:
