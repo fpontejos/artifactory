@@ -73,7 +73,7 @@ const live: Data = blank();
 let liveId: string | null = null;
 let liveOwner = false;
 const chains = new Map<string, Promise<void>>();
-const synced = new Set<string>();
+let synced = false;
 /** Saves still on their way. While any are, a poll must not put older answers back. */
 let busy = 0;
 
@@ -164,9 +164,6 @@ class Store {
   mySupport(book: Book): L.Support {
     return L.support(book, this.meName, this.myPrefs);
   }
-  claimedBy(name: string): string | null {
-    return Object.keys(this.claims).find((id) => this.claims[id] === name) ?? null;
-  }
 
   /* ---------- writes ---------- */
   /** Shows a toast that closes after `ms`, 30 seconds by default, or when the member closes it. */
@@ -205,7 +202,7 @@ class Store {
   private mine(change: (p: Prefs) => void): boolean {
     const key = this.meKey;
     if (!key || !this.canAct) return false;
-    if (!this.sample && !synced.has("prefs")) {
+    if (!this.sample && !synced) {
       this.say("Still loading the club's data. Try again in a moment.");
       return false;
     }
@@ -360,7 +357,7 @@ class Store {
     liveId = me ? nameKey(me) : null;
     liveOwner = role === "organiser";
     this.readOnly = role === "club";
-    synced.add("prefs");
+    synced = true;
     if (!this.sample) {
       this.myId = liveId;
       this.isOwner = liveOwner;
