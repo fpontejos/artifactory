@@ -40,10 +40,10 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
 
 ## Set up
 
-1. **Google service account.** In Google Cloud Console: create a project, enable the Google Sheets
-   API, create a service account, and add a JSON key. Note `client_email` and `private_key` from the
-   key file.
-2. **Share the sheet** with the service account's email address as an Editor.
+1. **Google service account.** Follow [Google Cloud setup](#google-cloud-setup) below. It produces
+   a key file with the `client_email` and `private_key` used in step 4.
+2. **Share the sheet** with the service account's email address as an Editor (the last step of the
+   section below).
 3. **Netlify site.** The app deploys with the artifactory-apps site, which builds from the
    repository's root `netlify.toml`. `landing/src/artifacts.json` lists this folder; the site build
    copies the page to `/swipe-tbr/` and the server function from `netlify/functions/` into the
@@ -65,6 +65,60 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
    ```
 
    Open the organiser link, then Organiser, Members to copy each member's link.
+
+## Google Cloud setup
+
+The server function reads and writes the sheet as a Google service account: a robot account with
+its own email address and a private key. It sees only the sheets shared with that address. The
+steps need a Google account that can create Cloud projects; the Sheets API has no charge and the
+project needs no billing account.
+
+1. **Create a project.** Open <https://console.cloud.google.com/projectcreate>, name the project
+   (for example `swipe-tbr`) and select Create. Select the new project in the project picker at the
+   top of the console before the next steps.
+2. **Enable the Google Sheets API.** Open APIs & Services, Library, search for "Google Sheets API",
+   open it and select Enable. Direct address:
+   <https://console.cloud.google.com/apis/library/sheets.googleapis.com>.
+3. **Create the service account.** Open IAM & Admin, Service Accounts
+   (<https://console.cloud.google.com/iam-admin/serviceaccounts>) and select Create service
+   account. Give it a name (for example `swipe-tbr-sheets`) and select Create and continue. Skip
+   the two optional steps (project roles and user access) and select Done: the account needs no
+   role in the project, because its access comes from sharing the sheet.
+4. **Create a key.** In the list of service accounts, open the new account, then Keys, Add key,
+   Create new key, JSON, Create. The browser downloads a `.json` file. Google keeps no copy of it;
+   a lost key is replaced by creating a new one.
+
+   If the console refuses with a message about the organisation policy
+   `iam.disableServiceAccountKeyCreation`, the Google account belongs to a Workspace or Cloud
+   organisation that blocks key files. Either an organisation administrator lifts that policy for
+   the project, or the project is created under a personal Google account instead.
+5. **Copy two values from the key file** into the Netlify environment variables (step 4 of Set up):
+
+   | Key file field | Netlify variable | How to paste it |
+   |---|---|---|
+   | `client_email` | `GOOGLE_CLIENT_EMAIL` | The address, ending in `.iam.gserviceaccount.com` |
+   | `private_key` | `GOOGLE_PRIVATE_KEY` | Everything between the quotation marks, from `-----BEGIN PRIVATE KEY-----` to `-----END PRIVATE KEY-----\n`, without the quotation marks. The `\n` sequences can stay as they are; the function turns them into line breaks |
+
+   The function requests the scope `https://www.googleapis.com/auth/spreadsheets` and nothing else.
+6. **Share the sheet.** In the Google Sheet select Share, paste the `client_email` address, set the
+   role to Editor, untick "Notify people" and select Share. Editor is required because the app
+   writes answers and pool status.
+
+Keep the key file out of the repository and out of chat messages. Once the two values are in
+Netlify, the file can be deleted. To withdraw the app's access, remove the service account from the
+sheet's sharing list, or delete the key under Keys in the console.
+
+### If it does not work
+
+The function's log in Netlify (Logs, Functions, `swipe-tbr-api`) shows the `google auth` and `sheets`
+errors; `not_configured` is in the response to `/swipe-tbr/api?do=state`.
+
+| Message | Cause |
+|---|---|
+| `not_configured` with a variable name | That environment variable is missing, or the site was not redeployed after it was set |
+| `google auth 400` or `google auth 401` | `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` are not from the same key file, the key was deleted, or the private key was pasted incompletely |
+| `sheets 403` | The sheet is not shared with the service account, or the Google Sheets API is not enabled in the project |
+| `sheets 404` | `BM_SHEET_ID` is not the ID of the sheet |
 
 ## Check it without Google
 
