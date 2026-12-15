@@ -12,6 +12,9 @@ export interface Toast {
   action?: { label: string; run: () => void };
 }
 
+const TOAST_MS = 30_000;
+const TOAST_ACTION_MS = 10_000;
+
 type Docs<T> = Record<string, T>;
 interface Data {
   club: Club | null;
@@ -150,12 +153,13 @@ class Store {
   }
 
   /* ---------- writes ---------- */
-  say(text: string, action?: Toast["action"]) {
+  /** Shows a toast that closes after `ms`: 30 seconds by default, 10 when it carries an action such as Undo. */
+  say(text: string, action?: Toast["action"], ms = action ? TOAST_ACTION_MS : TOAST_MS) {
     const t: Toast = { text, action };
     this.toast = t;
     setTimeout(() => {
       if (this.toast === t) this.toast = null;
-    }, 30000);
+    }, ms);
   }
   private local<K extends keyof Data>(kind: K, value: Data[K]) {
     (this as unknown as Data)[kind] = value;
