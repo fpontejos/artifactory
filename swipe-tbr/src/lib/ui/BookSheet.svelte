@@ -70,7 +70,7 @@
               <p class="t-sub py-1 text-center leading-[1.4]">{mine.text}{mark ? " Tap it again to clear." : ""}</p>
             {/if}
           {:else}
-            <p class="t-sub py-1 text-center leading-[1.4]">Pick your name under Queue or Mine to answer.</p>
+            <p class="t-sub py-1 text-center leading-[1.4]">Answering needs your own member link. Ask the organiser for it.</p>
           {/if}
           {#if S.isOwner}
             <button type="button" class="btn" class:primary={confirm} onclick={pick}>

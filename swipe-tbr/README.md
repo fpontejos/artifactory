@@ -17,7 +17,7 @@ Nobody signs in. The link says who is looking.
 A link is `https://your-site/swipe-tbr/#` followed by a 22-character code. The code is computed from
 `TBR_SECRET`, the sheet ID and the tab's internal ID. No codes are stored anywhere.
 
-- Renaming a tab keeps its link. Run a sync afterwards, because the pool and the answers are stored by name.
+- Renaming a tab keeps its link. Run a sync afterwards so the pool lists the new name. The member's earlier answers stay under the old name in `_responses` and stop counting; rename that row by hand to keep them.
 - "Replace" in the Organiser screen gives one member a new link and turns the old one off.
 - Changing `TBR_SECRET` turns off every link at once, the organiser's included.
 - A member link works like a password: whoever has it answers as that member.
@@ -31,6 +31,8 @@ Every tab whose name does not start with `_` is a member. The app owns these tab
 | `_config` | `key`, `value`. Keys: `name`, `poolCap`, `lastSync`, `added`, `merged`, `uncertainMoods`, and `rev.<tab id>` for replaced links |
 | `_pool` | `id`, `title`, `author`, `goodreadsUrl`, `genre`, `mood`, `note`, `listers` (JSON list of names), `status` (`active`, `picked`, `removed`), `pickedAt` |
 | `_responses` | `member`, `upFor`, `notNow`, `marks`, `read` (JSON), `updatedAt`. One row per member |
+
+`name` is the club's name. No part of the app writes it: type it into `_config` by hand, or the app shows "Book club".
 
 Row 1 of each is a header. A member tab has the columns `Title`, `Author`, `Goodreads link`,
 `Genre`, `Notes`, with books from row 2 down; only Title is required.
