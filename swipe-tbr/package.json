@@ -11,6 +11,7 @@
     "links": "node scripts/links.mjs"
   },
   "devDependencies": {
+    "@lucide/svelte": "^1.92.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",

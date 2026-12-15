@@ -1,4 +1,7 @@
 <script lang="ts">
+  import BookOpenCheck from "@lucide/svelte/icons/book-open-check";
+  import LibraryBig from "@lucide/svelte/icons/library-big";
+  import Star from "@lucide/svelte/icons/star";
   import BookSheet from "./lib/ui/BookSheet.svelte";
   import SyncButton from "./lib/ui/SyncButton.svelte";
   import Mine from "./lib/screens/Mine.svelte";
@@ -12,10 +15,10 @@
 
   const open = $derived(S.sample || (S.status === "ready" && !!S.club));
   const view = $derived<View>(ui.view === "organiser" && !S.isOwner ? "mine" : ui.view);
-  const TABS: { id: View; text: string; d: string }[] = [
-    { id: "mine", text: "Mine", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" },
-    { id: "queue", text: "Queue", d: "M8 3h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 22h6" },
-    { id: "pool", text: "Pool", d: "M4 6h16M4 12h16M4 18h10" },
+  const TABS: { id: View; text: string; icon: typeof Star }[] = [
+    { id: "mine", text: "Mine", icon: Star },
+    { id: "queue", text: "Queue", icon: BookOpenCheck },
+    { id: "pool", text: "Pool", icon: LibraryBig },
   ];
 </script>
 
@@ -48,7 +51,7 @@
           aria-current={view === t.id ? "page" : undefined}
           onclick={() => go(t.id)}
         >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={view === t.id ? 2.4 : 2} stroke-linecap="round" stroke-linejoin="round"><path d={t.d} /></svg>
+          <t.icon aria-hidden="true" size={22} strokeWidth={view === t.id ? 2.4 : 2} />
           {t.text}
         </button>
       {/each}
