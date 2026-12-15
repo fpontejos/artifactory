@@ -34,26 +34,25 @@ export const tagLabel = (tag: string) => (tag in MOODS ? MOODS[tag as Mood].labe
 export interface Support {
   /** true: would read it now. false: not now. null: no opinion. */
   value: boolean | null;
-  via: "mark" | "notNow" | "upFor" | "list" | "none";
   text: string;
 }
 
 /** Spec 7.1: the first line that applies decides. */
 export function support(book: Book, name: string | null, prefs: Prefs | null | undefined): Support {
   const mark = prefs?.marks[book.id];
-  if (mark === "yes") return { value: true, via: "mark", text: "You marked it yes." };
-  if (mark === "notNow") return { value: false, via: "mark", text: "You marked it not now." };
+  if (mark === "yes") return { value: true, text: "You marked it yes." };
+  if (mark === "notNow") return { value: false, text: "You marked it not now." };
   const tags = [book.mood, book.genre];
   const no = tags.find((t) => prefs?.notNow.includes(t));
-  if (no) return { value: false, via: "notNow", text: `Counts as not now: your “${tagLabel(no)}” preference.` };
+  if (no) return { value: false, text: `Counts as not now: your “${tagLabel(no)}” preference.` };
   const yes = tags.find((t) => prefs?.upFor.includes(t));
-  if (yes) return { value: true, via: "upFor", text: `Counts as yes: you are up for “${tagLabel(yes)}”.` };
-  if (name && book.listers.includes(name)) return { value: true, via: "list", text: "Counts as yes: it is on your list." };
-  return { value: null, via: "none", text: "No opinion from you yet." };
+  if (yes) return { value: true, text: `Counts as yes: you are up for “${tagLabel(yes)}”.` };
+  if (name && book.listers.includes(name)) return { value: true, text: "Counts as yes: it is on your list." };
+  return { value: null, text: "No opinion from you yet." };
 }
 
 /** v4.2 Queue: the answer the app expects from this member, with the reason shown above the buttons. */
-export interface Suggestion {
+interface Suggestion {
   mark: Mark;
   why: string;
 }
@@ -82,7 +81,7 @@ export function suggest(book: Book, prefs: Prefs | null | undefined, books: Book
   };
 }
 
-export interface Row {
+interface Row {
   book: Book;
   supporters: number;
   readers: number;

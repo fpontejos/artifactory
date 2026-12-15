@@ -6,11 +6,11 @@ import { linkToken } from "./route.svelte";
 import { SAMPLE_ME, buildSample, keyName, nameKey } from "./sample";
 import type { Book, Club, Mark, Mood, Prefs, Stance } from "./types";
 
-/** A toast may carry one action, such as Undo after a Queue answer. */
 export interface Toast {
   text: string;
-  action?: { label: string; run: () => void };
 }
+
+const TOAST_MS = 30_000;
 
 type Docs<T> = Record<string, T>;
 interface Data {
@@ -73,12 +73,16 @@ const live: Data = blank();
 let liveId: string | null = null;
 let liveOwner = false;
 const chains = new Map<string, Promise<void>>();
-const synced = new Set<string>();
+let synced = false;
 /** Saves still on their way. While any are, a poll must not put older answers back. */
 let busy = 0;
 
 class ApiError extends Error {
-  constructor(public status: number) {
+  constructor(
+    public status: number,
+    public code = "",
+    public retryIn = 0,
+  ) {
     super("api " + status);
   }
 }
@@ -89,14 +93,29 @@ async function api(action: string, body?: object): Promise<Raw> {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
-  if (!res.ok) throw new ApiError(res.status);
+  if (!res.ok) {
+    const b = obj(await res.json().catch(() => null));
+    throw new ApiError(res.status, str(b.error), Number(b.retryIn) || 0);
+  }
   return obj(await res.json());
+}
+/** Why a request failed, in words the reader can act on. */
+function why(e: unknown): string {
+  if (!(e instanceof ApiError)) return "Check your connection.";
+  if (e.status === 401) return "This link no longer works. Ask the organiser for a new one.";
+  if (e.status === 403) return "This link does not allow it; ask the organiser for your own link.";
+  if (e.code === "too_soon") return `The sheet was synced less than a minute ago. Try again in ${e.retryIn} seconds.`;
+  if (e.code === "not_configured") return "The club's server is not set up yet. Tell the organiser.";
+  if (e.code === "sheet_unreachable") return "The club's sheet can't be reached right now.";
+  return "Try again in a moment.";
 }
 
 class Store {
   status = $state<"loading" | "ready" | "nodb">("loading");
   /** Why there is no live data: no link in the address, a link that is not valid, or no connection. */
   problem = $state<"" | "nolink" | "badlink" | "offline">("");
+  /** The reason shown on the full-screen state when the first load fails. */
+  problemWhy = $state("");
   /** Member links, for the organiser to hand out. */
   links = $state.raw<{ club: string; members: Docs<string> } | null>(null);
   sample = $state(false);
@@ -145,20 +164,15 @@ class Store {
   mySupport(book: Book): L.Support {
     return L.support(book, this.meName, this.myPrefs);
   }
-  claimedBy(name: string): string | null {
-    return Object.keys(this.claims).find((id) => this.claims[id] === name) ?? null;
-  }
 
   /* ---------- writes ---------- */
-  say(text: string, action?: Toast["action"]) {
-    const t: Toast = { text, action };
+  /** Shows a toast that closes after `ms`, 30 seconds by default, or when the member closes it. */
+  say(text: string, ms = TOAST_MS) {
+    const t: Toast = { text };
     this.toast = t;
-    setTimeout(
-      () => {
-        if (this.toast === t) this.toast = null;
-      },
-      action ? 6000 : 4000,
-    );
+    setTimeout(() => {
+      if (this.toast === t) this.toast = null;
+    }, ms);
   }
   private local<K extends keyof Data>(kind: K, value: Data[K]) {
     (this as unknown as Data)[kind] = value;
@@ -179,11 +193,7 @@ class Store {
     const next = prev
       .then(send)
       .then(() => undefined)
-      .catch((e: unknown) => {
-        if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
-          this.say("That was not saved. This link does not allow it; ask the organiser for your own link.");
-        } else this.say("That was not saved. Check your connection and try again.");
-      })
+      .catch((e: unknown) => this.say("That was not saved. " + why(e)))
       .finally(() => {
         busy--;
       });
@@ -192,7 +202,7 @@ class Store {
   private mine(change: (p: Prefs) => void): boolean {
     const key = this.meKey;
     if (!key || !this.canAct) return false;
-    if (!this.sample && !synced.has("prefs")) {
+    if (!this.sample && !synced) {
       this.say("Still loading the club's data. Try again in a moment.");
       return false;
     }
@@ -246,8 +256,8 @@ class Store {
       const members: Docs<string> = {};
       for (const [name, t] of Object.entries(obj(r.members))) members[name] = str(t);
       this.links = { club: str(r.club), members };
-    } catch {
-      this.say("The links could not be loaded. Check your connection.");
+    } catch (e) {
+      this.say("The links could not be loaded. " + why(e));
     }
   }
   /** Gives a member a new link; the old one stops working at once. */
@@ -256,8 +266,8 @@ class Store {
       const r = await api("revoke", { member: name });
       if (this.links) this.links = { ...this.links, members: { ...this.links.members, [name]: str(r.token) } };
       this.say(`${name} has a new link. The old one no longer works.`);
-    } catch {
-      this.say("The link was not replaced. Check your connection.");
+    } catch (e) {
+      this.say("The link was not replaced. " + why(e));
     }
   }
   async copy(text: string, what: string) {
@@ -273,9 +283,7 @@ class Store {
   syncing = $state(false);
   /** Asks the server to fold the member tabs of the sheet into the pool. Any member may ask. */
   async requestSync() {
-    if (this.syncing) return;
-    if (this.sample) return this.say("The sample club has no sheet to sync.");
-    if (!token || this.readOnly) return;
+    if (this.syncing || this.sample || !token || this.readOnly) return;
     this.syncing = true;
     try {
       const r = await api("sync", {});
@@ -285,14 +293,7 @@ class Store {
       this.say(n("added") || n("removed") ? `Synced: ${parts.join(", ")}.` : "Synced. The pool was already up to date.");
       await this.refresh();
     } catch (e) {
-      const status = e instanceof ApiError ? e.status : 0;
-      this.say(
-        status === 429
-          ? "The sheet was synced less than a minute ago. Try again shortly."
-          : status === 401 || status === 403
-            ? "This link cannot request a sync."
-            : "The sync did not finish. Check your connection and try again.",
-      );
+      this.say("The sync did not finish. " + why(e));
     } finally {
       this.syncing = false;
     }
@@ -354,7 +355,7 @@ class Store {
     liveId = me ? nameKey(me) : null;
     liveOwner = role === "organiser";
     this.readOnly = role === "club";
-    synced.add("prefs");
+    synced = true;
     if (!this.sample) {
       this.myId = liveId;
       this.isOwner = liveOwner;
@@ -375,6 +376,7 @@ class Store {
         this.status = "nodb";
       } else if (this.status !== "ready") {
         this.problem = "offline";
+        this.problemWhy = why(e);
         this.status = "nodb";
       }
     }

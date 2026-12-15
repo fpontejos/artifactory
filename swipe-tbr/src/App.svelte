@@ -1,6 +1,9 @@
 <script lang="ts">
+  import BookOpenCheck from "@lucide/svelte/icons/book-open-check";
+  import LibraryBig from "@lucide/svelte/icons/library-big";
+  import Star from "@lucide/svelte/icons/star";
+  import X from "@lucide/svelte/icons/x";
   import BookSheet from "./lib/ui/BookSheet.svelte";
-  import SyncButton from "./lib/ui/SyncButton.svelte";
   import Mine from "./lib/screens/Mine.svelte";
   import Organiser from "./lib/screens/Organiser.svelte";
   import Pool from "./lib/screens/Pool.svelte";
@@ -12,10 +15,10 @@
 
   const open = $derived(S.sample || (S.status === "ready" && !!S.club));
   const view = $derived<View>(ui.view === "organiser" && !S.isOwner ? "mine" : ui.view);
-  const TABS: { id: View; text: string; d: string }[] = [
-    { id: "mine", text: "Mine", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" },
-    { id: "queue", text: "Queue", d: "M8 3h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 22h6" },
-    { id: "pool", text: "Pool", d: "M4 6h16M4 12h16M4 18h10" },
+  const TABS: { id: View; text: string; icon: typeof Star }[] = [
+    { id: "mine", text: "Mine", icon: Star },
+    { id: "queue", text: "Queue", icon: BookOpenCheck },
+    { id: "pool", text: "Pool", icon: LibraryBig },
   ];
 </script>
 
@@ -25,7 +28,8 @@
       <span class="badge">Sample club · nothing is saved</span>
       <button type="button" class="text-action" onclick={() => S.exitSample()}>Exit</button>
     </div>
-  {:else if S.actAs}
+  {/if}
+  {#if S.actAs}
     <div class="flex items-center justify-between gap-2 pt-2">
       <span class="badge">Acting as {S.actAs} on this device</span>
       <button type="button" class="text-action" onclick={() => { S.actAs = null; go("organiser"); }}>Hand back</button>
@@ -48,7 +52,7 @@
           aria-current={view === t.id ? "page" : undefined}
           onclick={() => go(t.id)}
         >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={view === t.id ? 2.4 : 2} stroke-linecap="round" stroke-linejoin="round"><path d={t.d} /></svg>
+          <t.icon aria-hidden="true" size={22} strokeWidth={view === t.id ? 2.4 : 2} />
           {t.text}
         </button>
       {/each}
@@ -69,12 +73,9 @@
           {:else if S.problem === "badlink"}
             <strong>This link no longer works.</strong> It may have been replaced. Ask the organiser for a new one.
           {:else}
-            <strong>The club's data can't be reached.</strong> Check your connection; the app keeps trying while this page is open.
+            <strong>The club's data can't be reached.</strong> {S.problemWhy} The app keeps trying while this page is open.
           {/if}
         </p>
-      {:else}
-        <p class="m-0 text-[16px] leading-[1.45] text-muted"><strong>No books yet.</strong> A sync fills the pool from the members' tabs of the sheet.</p>
-        <SyncButton primary />
       {/if}
       {#if S.status !== "loading" || S.slow}
         <button type="button" class="btn w-full" onclick={() => S.enterSample()}>Look around a sample club</button>
@@ -84,14 +85,11 @@
   {/if}
 
   {#if S.toast}
-    <div class="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-[368px] items-center justify-between gap-3 rounded-2xl bg-primary py-1 pr-2 pl-4 text-[14px] font-semibold text-card shadow-lg" role="alert">
-      <span class="min-w-0 py-2">{S.toast.text}</span>
-      {#if S.toast.action}
-        {@const action = S.toast.action}
-        <button type="button" class="min-h-11 flex-none border-0 bg-transparent px-3 text-[14px] font-semibold text-card underline" onclick={() => { action.run(); S.toast = null; }}>
-          {action.label}
-        </button>
-      {/if}
+    <div class="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-[368px] items-center justify-between gap-3 rounded-2xl bg-primary py-1 pr-1 pl-4 text-[14px] font-semibold text-card shadow-lg" role="alert">
+      <span class="min-w-0 flex-1 py-2">{S.toast.text}</span>
+      <button type="button" class="flex min-h-11 min-w-11 flex-none items-center justify-center border-0 bg-transparent text-card" aria-label="Close" onclick={() => (S.toast = null)}>
+        <X aria-hidden="true" size={18} />
+      </button>
     </div>
   {/if}
 </div>

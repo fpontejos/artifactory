@@ -146,19 +146,21 @@
     </div>
   </details>
 
-  <details>
-    <summary class="row setting"><b>Club link</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
-    <div class="flex flex-col gap-3 pb-4">
-      <p class="t-cap">
-        The club link shows the pool and the ranking to anyone who has it, and saves nothing. Member links are under
-        Members. Keep the organiser link you are using now to yourself.
-      </p>
-      {#if S.links}
-        {@const club = S.links.club}
-        <button type="button" class="btn w-full" onclick={() => S.copy(S.linkFor(club), "Club link")}>Copy the club link</button>
-      {/if}
-    </div>
-  </details>
+  {#if !S.sample}
+    <details>
+      <summary class="row setting"><b>Club link</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+      <div class="flex flex-col gap-3 pb-4">
+        <p class="t-cap">
+          The club link shows the pool and the ranking to anyone who has it, and saves nothing. Member links are under
+          Members. Keep the organiser link you are using now to yourself.
+        </p>
+        {#if S.links}
+          {@const club = S.links.club}
+          <button type="button" class="btn w-full" onclick={() => S.copy(S.linkFor(club), "Club link")}>Copy the club link</button>
+        {/if}
+      </div>
+    </details>
+  {/if}
 </div>
 
 <style>

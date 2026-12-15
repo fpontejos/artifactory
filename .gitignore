@@ -23,3 +23,6 @@ dist/
 
 # Artifact server functions copied in by landing/scripts/build-artifacts.mjs
 landing/netlify/functions/
+
+# Plan documents stay local
+docs/plans/
