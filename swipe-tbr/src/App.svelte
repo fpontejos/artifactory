@@ -4,7 +4,6 @@
   import Star from "@lucide/svelte/icons/star";
   import X from "@lucide/svelte/icons/x";
   import BookSheet from "./lib/ui/BookSheet.svelte";
-  import SyncButton from "./lib/ui/SyncButton.svelte";
   import Mine from "./lib/screens/Mine.svelte";
   import Organiser from "./lib/screens/Organiser.svelte";
   import Pool from "./lib/screens/Pool.svelte";
@@ -76,9 +75,6 @@
             <strong>The club's data can't be reached.</strong> Check your connection; the app keeps trying while this page is open.
           {/if}
         </p>
-      {:else}
-        <p class="m-0 text-[16px] leading-[1.45] text-muted"><strong>No books yet.</strong> A sync fills the pool from the members' tabs of the sheet.</p>
-        <SyncButton primary />
       {/if}
       {#if S.status !== "loading" || S.slow}
         <button type="button" class="btn w-full" onclick={() => S.enterSample()}>Look around a sample club</button>
