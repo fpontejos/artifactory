@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 
 const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
-process.env.BM_SHEET_ID = "sheet123";
-process.env.BM_SECRET = "test-secret";
+process.env.TBR_SHEET_ID = "sheet123";
+process.env.TBR_SECRET = "test-secret";
 process.env.GOOGLE_CLIENT_EMAIL = "bot@example.iam.gserviceaccount.com";
 process.env.GOOGLE_PRIVATE_KEY = privateKey.export({ type: "pkcs8", format: "pem" }).replace(/\n/g, "\\n");
 

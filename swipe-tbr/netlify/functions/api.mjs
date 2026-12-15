@@ -48,7 +48,7 @@ async function accessToken() {
   return access.value;
 }
 async function sheets(path, method = "GET", body) {
-  const res = await fetch(API + env("BM_SHEET_ID") + path, {
+  const res = await fetch(API + env("TBR_SHEET_ID") + path, {
     method,
     headers: {
       authorization: "Bearer " + (await accessToken()),
@@ -72,9 +72,9 @@ async function rowOf(tab, key) {
 
 /* ---------- links ---------- */
 // A token is derived from the secret, the sheet and what the link is for. Nothing is stored:
-// changing BM_SECRET replaces every link; raising rev.<tabId> in _config replaces one member's.
+// changing TBR_SECRET replaces every link; raising rev.<tabId> in _config replaces one member's.
 export const sign = (kind, rev = 0) =>
-  b64u(crypto.createHmac("sha256", env("BM_SECRET")).update(`${env("BM_SHEET_ID")}|${kind}|${rev}`).digest()).slice(0, 22);
+  b64u(crypto.createHmac("sha256", env("TBR_SECRET")).update(`${env("TBR_SHEET_ID")}|${kind}|${rev}`).digest()).slice(0, 22);
 const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 function who(tok, s) {
   if (!tok) return null;
@@ -186,7 +186,7 @@ function cleanPrefs(p, s) {
 /* ---------- requests ---------- */
 export default async (req) => {
   try {
-    for (const k of ["BM_SHEET_ID", "BM_SECRET", "GOOGLE_CLIENT_EMAIL", "GOOGLE_PRIVATE_KEY"])
+    for (const k of ["TBR_SHEET_ID", "TBR_SECRET", "GOOGLE_CLIENT_EMAIL", "GOOGLE_PRIVATE_KEY"])
       if (!env(k)) return json(500, { error: "not_configured", missing: k });
     const action = new URL(req.url).searchParams.get("do") || "";
     const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();

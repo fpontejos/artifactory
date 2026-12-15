@@ -15,11 +15,11 @@ Nobody signs in. The link says who is looking.
 | Organiser link | Organiser screen | Pick a book, change the pool cap, copy or replace member links, act as a member |
 
 A link is `https://your-site/swipe-tbr/#` followed by a 22-character code. The code is computed from
-`BM_SECRET`, the sheet ID and the tab's internal ID. No codes are stored anywhere.
+`TBR_SECRET`, the sheet ID and the tab's internal ID. No codes are stored anywhere.
 
 - Renaming a tab keeps its link. Run a sync afterwards, because the pool and the answers are stored by name.
 - "Replace" in the Organiser screen gives one member a new link and turns the old one off.
-- Changing `BM_SECRET` turns off every link at once, the organiser's included.
+- Changing `TBR_SECRET` turns off every link at once, the organiser's included.
 - A member link works like a password: whoever has it answers as that member.
 
 ## Sheet layout
@@ -52,8 +52,8 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
 
    | Name | Value |
    |---|---|
-   | `BM_SHEET_ID` | The sheet's ID, the long part of its address between `/d/` and `/edit` |
-   | `BM_SECRET` | A long random string, for example from `openssl rand -base64 32` |
+   | `TBR_SHEET_ID` | The sheet's ID, the long part of its address between `/d/` and `/edit` |
+   | `TBR_SECRET` | A long random string, for example from `openssl rand -base64 32` |
    | `GOOGLE_CLIENT_EMAIL` | `client_email` from the key file |
    | `GOOGLE_PRIVATE_KEY` | `private_key` from the key file, including the BEGIN and END lines |
 
@@ -61,7 +61,7 @@ Anyone who can edit the sheet can edit these tabs by hand. Share the sheet accor
 5. **Get your links.** With the same two values in your shell:
 
    ```
-   BM_SHEET_ID=... BM_SECRET=... npm run links -- https://your-site.netlify.app/swipe-tbr
+   TBR_SHEET_ID=... TBR_SECRET=... npm run links -- https://your-site.netlify.app/swipe-tbr
    ```
 
    Open the organiser link, then Organiser, Members to copy each member's link.
@@ -118,7 +118,7 @@ errors; `not_configured` is in the response to `/swipe-tbr/api?do=state`.
 | `not_configured` with a variable name | That environment variable is missing, or the site was not redeployed after it was set |
 | `google auth 400` or `google auth 401` | `GOOGLE_CLIENT_EMAIL` and `GOOGLE_PRIVATE_KEY` are not from the same key file, the key was deleted, or the private key was pasted incompletely |
 | `sheets 403` | The sheet is not shared with the service account, or the Google Sheets API is not enabled in the project |
-| `sheets 404` | `BM_SHEET_ID` is not the ID of the sheet |
+| `sheets 404` | `TBR_SHEET_ID` is not the ID of the sheet |
 
 ## Check it without Google
 
