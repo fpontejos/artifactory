@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* v4.2: the consistency kit. Slate neutrals, four mood colours, seven type sizes
+   (40 28 22 18 16 14 12, plus 30 for long card titles), three radii (16, 24, full). */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #314158; /* slate-700 */
+  --muted: #0f172b; /* slate-900: body and secondary text */
+  --card: #f8fafc; /* slate-50 */
+  --fill: #e2e8f0; /* slate-200 */
+  --line: #e2e8f0; /* slate-200 */
+  --edge: #cad5e2; /* slate-300 */
+  --selected: #62748e; /* slate-500 */
+  --primary: #45556c; /* slate-600 */
+  --face-display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --face-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-fill: var(--fill);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-selected: var(--selected);
+  --color-primary: var(--primary);
+  --font-display: var(--face-display);
+  --font-body: var(--face-body);
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--face-body);
+  -webkit-text-size-adjust: 100%;
+}
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* ---------- type ---------- */
+.display {
+  font-family: var(--face-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.t-page {
+  margin: 0;
+  font-family: var(--face-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.t-sheet {
+  margin: 0;
+  font-family: var(--face-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.t-section {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.t-row {
+  font-size: 16px;
+  font-weight: 600;
+}
+.t-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.t-cap {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn.primary {
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--card);
+}
+.btn.compact {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.text-action:disabled {
+  opacity: 0.5;
+}
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+}
+
+/* ---------- choice: one segmented control at two sizes ---------- */
+.seg {
+  display: flex;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.seg > button {
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.seg.even > button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+}
+.seg.lg > button {
+  flex: 1;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.seg.lg > button.skip {
+  flex: none;
+  padding: 0 20px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.seg > button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--card);
+  font-weight: 700;
+}
+.seg > button.suggested {
+  box-shadow: inset 0 0 0 2px var(--selected);
+}
+.seg > button:disabled {
+  opacity: 0.6;
+}
+
+/* ---------- rows, status ---------- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  border-top: 1px solid var(--line);
+}
+.row.setting {
+  min-height: 56px;
+}
+button.row,
+a.row {
+  width: 100%;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+}
+.rows-end {
+  border-bottom: 1px solid var(--line);
+}
+.badge {
+  flex: none;
+  border-radius: 999px;
+  background: var(--fill);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.count {
+  flex: none;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.count > span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+.dot.lg {
+  width: 12px;
+  height: 12px;
+}
+.sheet-handle {
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

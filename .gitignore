@@ -20,3 +20,6 @@ dist/
 
 # Browser automation scratch
 .playwright-mcp/
+
+# Artifact server functions copied in by landing/scripts/build-artifacts.mjs
+landing/netlify/functions/

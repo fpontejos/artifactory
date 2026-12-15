@@ -1,6 +1,7 @@
 # Netlify build for the artifactory-apps site.
 # Builds the landing page, then each artifact listed in landing/src/artifacts.json
-# into landing/dist/<slug>/.
+# into landing/dist/<slug>/. Server functions of the artifacts are copied by the same build
+# into landing/netlify/functions/.
 [build]
   base = "landing"
   command = "npm run build:site"
@@ -8,3 +9,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+
+# Swipe TBR links carry an access code, so its pages stay out of search indexes and referrers.
+[[headers]]
+  for = "/swipe-tbr/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"

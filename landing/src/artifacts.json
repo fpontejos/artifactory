@@ -4,5 +4,11 @@
     "title": "Mermaid diagram picker",
     "description": "Answer questions about what is being modelled and narrow the 33 Mermaid diagram types to the one that fits.",
     "tags": ["Mermaid 12.4", "Diagrams"]
+  },
+  {
+    "slug": "swipe-tbr",
+    "title": "Swipe TBR",
+    "description": "A book club answers which books from its shared to-be-read pool it is up for, and the pool is ranked by the answers. Opens with sample data unless you have a club link.",
+    "tags": ["Book club", "Google Sheets"]
   }
 ]
