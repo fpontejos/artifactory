@@ -1,6 +1,6 @@
-# Book Match on Netlify
+# Swipe TBR on Netlify
 
-Book Match as an ordinary website. The club's Google Sheet is the only store: members list books on
+Swipe TBR as an ordinary website. The club's Google Sheet is the only store: members list books on
 their own tabs, the pool and everyone's answers live on three tabs the app owns, and a server
 function stands between the browser and Google.
 

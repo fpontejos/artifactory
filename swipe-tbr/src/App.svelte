@@ -56,7 +56,7 @@
   {:else}
     <main class="flex flex-1 flex-col justify-center gap-4 py-10">
       <div class="mark" aria-hidden="true"></div>
-      <h1 class="t-page">Book Match</h1>
+      <h1 class="t-page">Swipe TBR</h1>
       {#if S.status === "loading"}
         <p class="m-0 text-[16px] leading-[1.45] text-muted" role="status">
           {S.slow ? "The club's data can't be reached yet. Still trying; you can look at a sample club meanwhile." : "Opening the club…"}

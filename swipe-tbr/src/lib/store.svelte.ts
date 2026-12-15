@@ -370,29 +370,29 @@ class Store {
 
 function rememberLink(v: string) {
   try {
-    localStorage.setItem("book-match-link", v);
+    localStorage.setItem("swipe-tbr-link", v);
   } catch {
     // storage is a convenience only
   }
 }
 function recallLink(): string {
   try {
-    return localStorage.getItem("book-match-link") ?? "";
+    return localStorage.getItem("swipe-tbr-link") ?? "";
   } catch {
     return "";
   }
 }
 function remember(v: string) {
   try {
-    if (v) localStorage.setItem("book-match-v4-sample", v);
-    else localStorage.removeItem("book-match-v4-sample");
+    if (v) localStorage.setItem("swipe-tbr-v4-sample", v);
+    else localStorage.removeItem("swipe-tbr-v4-sample");
   } catch {
     // storage is a convenience only
   }
 }
 function recall(): string {
   try {
-    return localStorage.getItem("book-match-v4-sample") ?? "";
+    return localStorage.getItem("swipe-tbr-v4-sample") ?? "";
   } catch {
     return "";
   }
