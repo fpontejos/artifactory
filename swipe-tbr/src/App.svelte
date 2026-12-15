@@ -90,12 +90,6 @@
   {#if S.toast}
     <div class="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-[368px] items-center justify-between gap-3 rounded-2xl bg-primary py-1 pr-1 pl-4 text-[14px] font-semibold text-card shadow-lg" role="alert">
       <span class="min-w-0 flex-1 py-2">{S.toast.text}</span>
-      {#if S.toast.action}
-        {@const action = S.toast.action}
-        <button type="button" class="min-h-11 flex-none border-0 bg-transparent px-3 text-[14px] font-semibold text-card underline" onclick={() => { action.run(); S.toast = null; }}>
-          {action.label}
-        </button>
-      {/if}
       <button type="button" class="flex min-h-11 min-w-11 flex-none items-center justify-center border-0 bg-transparent text-card" aria-label="Close" onclick={() => (S.toast = null)}>
         <X aria-hidden="true" size={18} />
       </button>

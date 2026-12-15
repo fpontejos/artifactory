@@ -6,14 +6,11 @@ import { linkToken } from "./route.svelte";
 import { SAMPLE_ME, buildSample, keyName, nameKey } from "./sample";
 import type { Book, Club, Mark, Mood, Prefs, Stance } from "./types";
 
-/** A toast may carry one action, such as Undo after a Queue answer. */
 export interface Toast {
   text: string;
-  action?: { label: string; run: () => void };
 }
 
 const TOAST_MS = 30_000;
-const TOAST_ACTION_MS = 10_000;
 
 type Docs<T> = Record<string, T>;
 interface Data {
@@ -153,9 +150,9 @@ class Store {
   }
 
   /* ---------- writes ---------- */
-  /** Shows a toast that closes after `ms`: 30 seconds by default, 10 when it carries an action such as Undo. */
-  say(text: string, action?: Toast["action"], ms = action ? TOAST_ACTION_MS : TOAST_MS) {
-    const t: Toast = { text, action };
+  /** Shows a toast that closes after `ms`, 30 seconds by default, or when the member closes it. */
+  say(text: string, ms = TOAST_MS) {
+    const t: Toast = { text };
     this.toast = t;
     setTimeout(() => {
       if (this.toast === t) this.toast = null;
