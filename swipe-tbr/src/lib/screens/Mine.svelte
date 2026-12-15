@@ -2,6 +2,7 @@
   import Avatar from "../ui/Avatar.svelte";
   import BookRow from "../ui/BookRow.svelte";
   import StanceToggle from "../ui/StanceToggle.svelte";
+  import SyncButton from "../ui/SyncButton.svelte";
   import Join from "./Join.svelte";
   import { GENRES, MOODS, MOOD_KEYS } from "../logic";
   import type { Book } from "../types";
@@ -34,7 +35,7 @@
   const shown = $derived(all ? groups[filter] : groups[filter].slice(0, 5));
   const count = $derived(new Map(S.ranking.map((r) => [r.book.id, r.supporters])));
   const EMPTY: Record<Filter, string> = {
-    listed: "No books are listed under your name. Add rows to your tab of the sheet and ask the organiser to sync.",
+    listed: "No books are listed under your name. Add rows to your tab of the sheet, then request a sync.",
     yes: "No yes answers yet. Answer books in the Queue, or open one in the Pool.",
     notNow: "Nothing marked not now.",
     read: "Nothing flagged as read. Use the menu on a book card.",
@@ -134,6 +135,10 @@
       {:else}
         <p class="row t-sub py-3 leading-[1.45]">{EMPTY[filter]}</p>
       {/each}
+      <div class="row setting justify-between gap-3">
+        <span class="t-cap">Changed your tab of the sheet? A sync brings the pool up to date.</span>
+        <span class="flex-none"><SyncButton /></span>
+      </div>
     </div>
   </section>
 {/if}

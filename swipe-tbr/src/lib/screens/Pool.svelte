@@ -1,6 +1,7 @@
 <script lang="ts">
   import Avatar from "../ui/Avatar.svelte";
   import BookRow from "../ui/BookRow.svelte";
+  import SyncButton from "../ui/SyncButton.svelte";
   import { day } from "../logic";
   import { S } from "../store.svelte";
 
@@ -40,7 +41,8 @@
         {#snippet trailing()}<span class="count">{r.supporters} <span>of {total}</span></span>{/snippet}
       </BookRow>
     {:else}
-      <p class="row t-sub">The pool is empty. Ask the organiser to sync the sheet.</p>
+      <p class="row t-sub">The pool is empty. A sync fills it from the members' tabs of the sheet.</p>
+      <div class="py-2"><SyncButton primary /></div>
     {/each}
     <div class="row setting justify-between">
       {#if S.ranking.length > 10}

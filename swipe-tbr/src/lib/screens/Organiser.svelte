@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SyncButton from "../ui/SyncButton.svelte";
   import { ago, day, MOODS } from "../logic";
   import { S } from "../store.svelte";
   import { go, ui } from "../route.svelte";
@@ -138,8 +139,10 @@
         {/if}
       </dl>
       <p class="t-cap">
-        To sync, ask Claude in a chat with the Google Sheets connector to sync the club's sheet. Answers and read flags are kept.
+        A sync reads every member's tab and updates the pool. Answers and read flags are kept. Members can request one too.
+        Correct a mood or genre in the sheet's _pool tab and later syncs keep it.
       </p>
+      <SyncButton primary />
     </div>
   </details>
 
