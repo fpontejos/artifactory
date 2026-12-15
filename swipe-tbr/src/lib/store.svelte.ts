@@ -283,9 +283,7 @@ class Store {
   syncing = $state(false);
   /** Asks the server to fold the member tabs of the sheet into the pool. Any member may ask. */
   async requestSync() {
-    if (this.syncing) return;
-    if (this.sample) return this.say("The sample club has no sheet to sync.");
-    if (!token || this.readOnly) return;
+    if (this.syncing || this.sample || !token || this.readOnly) return;
     this.syncing = true;
     try {
       const r = await api("sync", {});

@@ -28,7 +28,8 @@
       <span class="badge">Sample club · nothing is saved</span>
       <button type="button" class="text-action" onclick={() => S.exitSample()}>Exit</button>
     </div>
-  {:else if S.actAs}
+  {/if}
+  {#if S.actAs}
     <div class="flex items-center justify-between gap-2 pt-2">
       <span class="badge">Acting as {S.actAs} on this device</span>
       <button type="button" class="text-action" onclick={() => { S.actAs = null; go("organiser"); }}>Hand back</button>
