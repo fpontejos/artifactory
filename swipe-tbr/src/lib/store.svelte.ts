@@ -153,12 +153,9 @@ class Store {
   say(text: string, action?: Toast["action"]) {
     const t: Toast = { text, action };
     this.toast = t;
-    setTimeout(
-      () => {
-        if (this.toast === t) this.toast = null;
-      },
-      action ? 6000 : 4000,
-    );
+    setTimeout(() => {
+      if (this.toast === t) this.toast = null;
+    }, 30000);
   }
   private local<K extends keyof Data>(kind: K, value: Data[K]) {
     (this as unknown as Data)[kind] = value;
