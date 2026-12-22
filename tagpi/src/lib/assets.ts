@@ -33,7 +33,7 @@ function db() {
     // some embedded views never answer; carry on without storage rather than wait
     setTimeout(() => resolve(null), 2500);
     try {
-      const req = indexedDB.open("collage-studio", 1);
+      const req = indexedDB.open("tagpi", 1);
       req.onupgradeneeded = () => {
         req.result.createObjectStore("kv");
         req.result.createObjectStore("assets");
