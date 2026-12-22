@@ -10,10 +10,10 @@ export type Adjust = {
 /** A photo placed in a frame. Every field is a parameter; the pixels are never changed. */
 export type ImgRef = {
   asset: string;
-  px: number; // pan, -1..1 of the spare width
-  py: number;
-  zoom: number; // 1 = cover
-  rot: number; // 0 | 90 | 180 | 270
+  px: number; // offset of the photo's centre from the frame's, as a fraction of the frame's width
+  py: number; // the same, of the frame's height
+  zoom: number; // 1 = the smallest size that covers the frame; below 1 the background shows around the photo
+  rot: number; // degrees, -180..180
   flipH: boolean;
   flipV: boolean;
   adj: Adjust;
@@ -71,7 +71,7 @@ export type Item = ImageItem | TextItem | StickerItem;
 export type Stroke = { color: string; width: number; opacity: number; pts: number[] };
 
 export type Doc = {
-  v: 1;
+  v: 2;
   w: number;
   h: number;
   ratio: string;

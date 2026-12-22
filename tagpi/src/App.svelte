@@ -13,6 +13,7 @@
   import StickersPanel from "./lib/ui/StickersPanel.svelte";
   import DrawPanel from "./lib/ui/DrawPanel.svelte";
   import ExportDialog from "./lib/ui/ExportDialog.svelte";
+  import ExitGuard from "./lib/ui/ExitGuard.svelte";
   import InstallButton from "./lib/ui/InstallButton.svelte";
   import ToolFab from "./lib/ui/ToolFab.svelte";
 
@@ -250,6 +251,7 @@
 <input bind:this={background} id="file-background" class="hidden" type="file" accept="image/*,.heic,.heif" onchange={(e) => picked(e, "background")} />
 
 {#if ui.exportOpen}<ExportDialog />{/if}
+<ExitGuard />
 {#if ui.toast}
   <div class="toast ka-alert" role="alert">
     <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></svg>
