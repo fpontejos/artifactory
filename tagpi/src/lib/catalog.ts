@@ -63,7 +63,7 @@ export const RATIOS: { id: string; w: number; h: number }[] = [
   { id: "4:3", w: 2000, h: 1500 },
 ];
 
-/* ---------- grid layouts for 2 to 25 cells ---------- */
+/* ---------- grid layouts for 1 to 25 cells ---------- */
 
 export type Layout = { dir: "rows" | "cols"; counts: number[]; sizes: number[] };
 

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import SquareArrowDownEnter from "@lucide/svelte/icons/square-arrow-down-enter";
+  import logo from "./assets/logo.png";
+  import ImageDown from "@lucide/svelte/icons/image-down";
   import SquareCheck from "@lucide/svelte/icons/square-check";
   import { FONTS } from "./lib/catalog";
   import { closeTool, doc, importFiles, init, openTool, picker, redo, removeSelected, select, selectedItem, selectedRef, ui, undo, type Tab } from "./lib/store.svelte";
@@ -113,19 +114,19 @@
 <div class="shell">
   <header>
     <a class="ka-button ka-button--ghost ka-button--icon" href="/" aria-label="Back to all apps" title="Back to all apps">
-      <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+      <img class="logo" src={logo} alt="" width="32" height="32" />
     </a>
     <h1 class="type-display-sm">tagpi</h1>
     <p class="status">
       {#if ui.saved}
-        <span class="ka-badge ka-badge--outline saved" role="img" aria-label="Saved" title="Saved">
+        <span class="saved" role="img" aria-label="Saved" title="Saved">
           <SquareCheck class="ka-icon" aria-hidden="true" />
         </span>
       {:else}
         <span class="type-caption">Works offline</span>
       {/if}
     </p>
-    <InstallButton />
+    {#if wide}<InstallButton />{/if}
     <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Undo" title="Undo" disabled={!ui.canUndo} onclick={undo}>
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" /></svg>
     </button>
@@ -133,7 +134,7 @@
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3" /></svg>
     </button>
     <button class={["ka-button type-button", blank && "ka-button--secondary", !wide && "ka-button--icon"]} type="button" aria-label="Export" title="Export" disabled={blank} onclick={() => (ui.exportOpen = true)}>
-      <SquareArrowDownEnter class="ka-icon" aria-hidden="true" />{#if wide}Export{/if}
+      <ImageDown class="ka-icon" aria-hidden="true" />{#if wide}Export{/if}
     </button>
   </header>
 
@@ -217,7 +218,10 @@
   {:else}
     <!-- Phones at rest: a floating tools button at the bottom left, over the start panel while the project has no photos. -->
     <div class="rest">
-      <ToolFab tools={PHONE_TABS} onpick={(id) => openTool(id)} />
+      <div class="fabs">
+        <ToolFab tools={PHONE_TABS} onpick={(id) => openTool(id)} />
+        <InstallButton patch />
+      </div>
       {#if fresh}
         <div class="dock">
           <section class="start">
@@ -275,6 +279,11 @@
       gap: var(--space-4);
     }
   }
+  .logo {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
   h1 {
     margin: 0;
   }
@@ -288,8 +297,10 @@
     white-space: nowrap;
   }
   .saved {
-    padding: 0 var(--space-8);
+    display: flex;
+    align-items: center;
     flex: none;
+    padding: 0 var(--space-8);
   }
   .saved :global(.ka-icon) {
     width: 18px;
@@ -334,6 +345,11 @@
     flex-direction: column;
     gap: var(--space-12);
     padding-bottom: max(var(--space-16), env(safe-area-inset-bottom, 0px));
+  }
+  .fabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
   }
   .rest:has(.dock) {
     padding-bottom: 0;

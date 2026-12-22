@@ -37,10 +37,10 @@
           <button class="ka-toggle-group__item" type="button" aria-pressed="false" onclick={() => setMode("free")}>Freestyle</button>
         </div>
       <div class="ka-button-group">
-        <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="Fewer cells" disabled={count <= 2} onclick={() => setCellCount(count - 1)}>
+        <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="Fewer cells" disabled={count <= 1} onclick={() => setCellCount(count - 1)}>
           <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
         </button>
-        <output class="ka-button-group__text type-numeral">{count} cells</output>
+        <output class="ka-button-group__text type-numeral">{count} {count === 1 ? "cell" : "cells"}</output>
         <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="More cells" disabled={count >= 25} onclick={() => setCellCount(count + 1)}>
           <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
         </button>
@@ -68,10 +68,10 @@
         <div class="row">
           <p class="cap type-label" style="flex:1">Cells</p>
       <div class="ka-button-group">
-        <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="Fewer cells" disabled={count <= 2} onclick={() => setCellCount(count - 1)}>
+        <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="Fewer cells" disabled={count <= 1} onclick={() => setCellCount(count - 1)}>
           <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
         </button>
-        <output class="ka-button-group__text type-numeral">{count} cells</output>
+        <output class="ka-button-group__text type-numeral">{count} {count === 1 ? "cell" : "cells"}</output>
         <button class="ka-button ka-button--outline ka-button--icon" type="button" aria-label="More cells" disabled={count >= 25} onclick={() => setCellCount(count + 1)}>
           <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
         </button>

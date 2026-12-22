@@ -1,8 +1,12 @@
 <script lang="ts">
   import LayoutGridPlus from "@lucide/svelte/icons/layout-grid-plus";
+  import Patch from "./Patch.svelte";
 
   // Shown only where the app can be added to the home screen and is not already running from it.
   // Chrome and Edge hand over an install prompt; iOS has no prompt, so the steps are spelled out.
+  // `patch` draws it as the logo's pistachio patch, for its place beside the floating tools button.
+  let { patch = false }: { patch?: boolean } = $props();
+
   type InstallPrompt = Event & { prompt(): Promise<unknown>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
   const nav = navigator as Navigator & { standalone?: boolean };
@@ -38,9 +42,16 @@
 <svelte:window onkeydown={(e) => e.key === "Escape" && (steps = false)} />
 
 {#if !installed && (prompt || ios)}
-  <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Install app" title="Install app" onclick={install}>
-    <LayoutGridPlus class="ka-icon" aria-hidden="true" />
-  </button>
+  {#if patch}
+    <button class="patch" type="button" aria-label="Install app" title="Install app" onclick={install}>
+      <Patch cloth="#b0c65d" stitch="#eaf2cb" turn={-4} />
+      <LayoutGridPlus class="ka-icon" aria-hidden="true" />
+    </button>
+  {:else}
+    <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Install app" title="Install app" onclick={install}>
+      <LayoutGridPlus class="ka-icon" aria-hidden="true" />
+    </button>
+  {/if}
 {/if}
 
 {#if steps}
@@ -66,6 +77,26 @@
 {/if}
 
 <style>
+  .patch {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 30%;
+    background: none;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  .patch :global(.ka-icon) {
+    position: relative;
+  }
+  .patch:focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 2px;
+  }
   .veil {
     position: fixed;
     inset: 0;
