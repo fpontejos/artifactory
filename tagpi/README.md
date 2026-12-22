@@ -5,7 +5,7 @@ Svelte 5 + TypeScript + Vite + Tailwind 4 photo collage maker. Photos are arrang
 Served at `/tagpi/` on the artifactory-apps Netlify site.
 
 - The build output is one self-contained page, plus the files in `public/`: the web app manifest, its icons and the service worker. Fonts load from Google Fonts.
-- The header shows an install button where the app can be added to the home screen: Chrome and Edge open their install prompt, and iOS shows the Share, Add to Home Screen steps. The button is absent once the app runs installed.
+- An install button shows where the app can be added to the home screen: Chrome and Edge open their install prompt, and iOS shows the Share, Add to Home Screen steps. On phones it sits beside the floating tools button; on wide screens it is in the header. The button is absent once the app runs installed.
 - `public/sw.js` caches the page and the fonts, so the app opens without a connection after one visit. The page is fetched from the network when there is one.
 - Photos and the draft are stored in the browser's IndexedDB (database `tagpi`). Nothing is uploaded.
 - HEIC photos are converted in the browser with `heic2any`.

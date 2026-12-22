@@ -125,7 +125,7 @@
         <span class="type-caption">Works offline</span>
       {/if}
     </p>
-    <InstallButton />
+    {#if wide}<InstallButton />{/if}
     <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Undo" title="Undo" disabled={!ui.canUndo} onclick={undo}>
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" /></svg>
     </button>
@@ -217,7 +217,10 @@
   {:else}
     <!-- Phones at rest: a floating tools button at the bottom left, over the start panel while the project has no photos. -->
     <div class="rest">
-      <ToolFab tools={PHONE_TABS} onpick={(id) => openTool(id)} />
+      <div class="fabs">
+        <ToolFab tools={PHONE_TABS} onpick={(id) => openTool(id)} />
+        <InstallButton patch />
+      </div>
       {#if fresh}
         <div class="dock">
           <section class="start">
@@ -334,6 +337,11 @@
     flex-direction: column;
     gap: var(--space-12);
     padding-bottom: max(var(--space-16), env(safe-area-inset-bottom, 0px));
+  }
+  .fabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
   }
   .rest:has(.dock) {
     padding-bottom: 0;
