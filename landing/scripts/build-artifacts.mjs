@@ -1,12 +1,12 @@
-// Builds every artifact listed in src/artifacts.json and copies its single-file
-// page to dist/<slug>/index.html, so the landing page can link to /<slug>/.
+// Builds every artifact listed in src/artifacts.json and copies its build output (a single-file
+// page, plus any files from its public/ folder) to dist/<slug>/, so the landing page can link to /<slug>/.
 // Each artifact lives in ../<slug> and writes dist/index.html on `npm run build`.
 // An artifact's server functions (../<slug>/netlify/functions/*) are copied to
 // netlify/functions/<slug>-<file>, the site's functions directory. Each function sets its
 // own address with `config.path`, under /<slug>/. Netlify bundles the copies from this folder, so
 // npm packages a function imports must also be dependencies in this folder's package.json.
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
@@ -22,9 +22,8 @@ for (const { slug } of artifacts) {
   if (!existsSync(join(dir, "node_modules"))) run("npm ci");
   run("npm run build");
   const out = join(landing, "dist", slug);
-  mkdirSync(out, { recursive: true });
-  copyFileSync(join(dir, "dist/index.html"), join(out, "index.html"));
-  console.log(`${slug}: copied to dist/${slug}/index.html`);
+  cpSync(join(dir, "dist"), out, { recursive: true });
+  console.log(`${slug}: copied to dist/${slug}/`);
   const own = join(dir, "netlify/functions");
   for (const file of existsSync(own) ? readdirSync(own) : []) {
     copyFileSync(join(own, file), join(functions, `${slug}-${file}`));

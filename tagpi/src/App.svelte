@@ -10,6 +10,7 @@
   import StickersPanel from "./lib/ui/StickersPanel.svelte";
   import DrawPanel from "./lib/ui/DrawPanel.svelte";
   import ExportDialog from "./lib/ui/ExportDialog.svelte";
+  import InstallButton from "./lib/ui/InstallButton.svelte";
 
   // Tab icons: 24px grid, 2px round stroke, drawn by the ka-icon class.
   const TABS: [Tab, string, string][] = [
@@ -121,6 +122,7 @@
         <span class="type-caption">Works offline</span>
       {/if}
     </p>
+    <InstallButton />
     <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Undo" title="Undo" disabled={!ui.canUndo} onclick={undo}>
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" /></svg>
     </button>
