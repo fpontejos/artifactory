@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SquareArrowDownEnter from "@lucide/svelte/icons/square-arrow-down-enter";
+  import SquareCheck from "@lucide/svelte/icons/square-check";
   import { FONTS } from "./lib/catalog";
   import { closeTool, doc, importFiles, init, openTool, picker, redo, removeSelected, select, selectedItem, selectedRef, ui, undo, type Tab } from "./lib/store.svelte";
   import Stage from "./lib/Stage.svelte";
@@ -115,8 +117,8 @@
     <h1 class="type-display-sm">tagpi</h1>
     <p class="status">
       {#if ui.saved}
-        <span class="ka-badge ka-badge--outline type-caption">
-          <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Saved
+        <span class="ka-badge ka-badge--outline saved" role="img" aria-label="Saved" title="Saved">
+          <SquareCheck class="ka-icon" aria-hidden="true" />
         </span>
       {:else}
         <span class="type-caption">Works offline</span>
@@ -129,7 +131,9 @@
     <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Redo" title="Redo" disabled={!ui.canRedo} onclick={redo}>
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3" /></svg>
     </button>
-    <button class={["ka-button type-button", blank && "ka-button--secondary"]} type="button" disabled={blank} onclick={() => (ui.exportOpen = true)}>Export</button>
+    <button class={["ka-button type-button", blank && "ka-button--secondary", !wide && "ka-button--icon"]} type="button" aria-label="Export" title="Export" disabled={blank} onclick={() => (ui.exportOpen = true)}>
+      <SquareArrowDownEnter class="ka-icon" aria-hidden="true" />{#if wide}Export{/if}
+    </button>
   </header>
 
   <main class="stage">
@@ -264,6 +268,11 @@
     align-items: center;
     gap: var(--space-8);
   }
+  @media (max-width: 420px) {
+    header {
+      gap: var(--space-4);
+    }
+  }
   h1 {
     margin: 0;
   }
@@ -276,8 +285,14 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  .status .ka-icon {
-    color: var(--border);
+  .saved {
+    padding: 0 var(--space-8);
+    flex: none;
+  }
+  .saved :global(.ka-icon) {
+    width: 18px;
+    height: 18px;
+    color: var(--success-text);
   }
   .stage {
     grid-area: stage;

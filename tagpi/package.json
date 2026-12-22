@@ -10,6 +10,7 @@
     "bundle": "svelte-check --tsconfig ./tsconfig.json && vite build && node scripts/finish-bundle.mjs"
   },
   "devDependencies": {
+    "@lucide/svelte": "^1.95.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",
