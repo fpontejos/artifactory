@@ -13,6 +13,7 @@
   import DrawPanel from "./lib/ui/DrawPanel.svelte";
   import ExportDialog from "./lib/ui/ExportDialog.svelte";
   import InstallButton from "./lib/ui/InstallButton.svelte";
+  import ToolFab from "./lib/ui/ToolFab.svelte";
 
   // Tab icons: 24px grid, 2px round stroke, drawn by the ka-icon class.
   const TABS: [Tab, string, string][] = [
@@ -24,7 +25,7 @@
     ["draw", "Draw", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"],
   ];
 
-  // Phones: tools open one at a time, so the bar leads with photos and folds Canvas into Layout.
+  // Phones: tools open one at a time from the floating button, which leads with photos and folds Canvas into Layout.
   const PHONE_TABS = (["photo", "layout", "text", "stickers", "draw"] as Tab[]).map((id) => TABS.find((t) => t[0] === id)!);
 
   // The steps of the open tool, in order. Only steps that apply to the current selection are listed.
@@ -214,27 +215,28 @@
       </section>
     </div>
   {:else}
-    <!-- Phones at rest: the tab bar alone, or the start panel while the project has no photos. -->
-    <div class="dock">
+    <!-- Phones at rest: a floating tools button at the bottom left, over the start panel while the project has no photos. -->
+    <div class="rest">
+      <ToolFab tools={PHONE_TABS} onpick={(id) => openTool(id)} />
       {#if fresh}
-        <section class="start">
-          <div>
-            <h2 class="type-heading">Start with your photos</h2>
-            <p class="note type-body">Add up to 25. Your originals stay untouched.</p>
-          </div>
-          <div class="start-actions">
-            <button class="ka-button type-button" type="button" onclick={() => picker.open("photos")}>
-              <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>Add photos
-            </button>
-            <button class="ka-button ka-button--outline type-button" type="button" onclick={() => picker.open("camera")}>
-              <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg>Camera
-            </button>
-          </div>
-          <button class="ka-button ka-button--link type-body" type="button" onclick={() => openTool("layout", "templates")}>Start from a template</button>
-        </section>
-        <hr class="ka-separator" />
+        <div class="dock">
+          <section class="start">
+            <div>
+              <h2 class="type-heading">Start with your photos</h2>
+              <p class="note type-body">Add up to 25. Your originals stay untouched.</p>
+            </div>
+            <div class="start-actions">
+              <button class="ka-button type-button" type="button" onclick={() => picker.open("photos")}>
+                <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>Add photos
+              </button>
+              <button class="ka-button ka-button--outline type-button" type="button" onclick={() => picker.open("camera")}>
+                <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg>Camera
+              </button>
+            </div>
+            <button class="ka-button ka-button--link type-body" type="button" onclick={() => openTool("layout", "templates")}>Start from a template</button>
+          </section>
+        </div>
       {/if}
-      {@render tabbar(PHONE_TABS, null, (id) => openTool(id))}
     </div>
   {/if}
 </div>
@@ -257,7 +259,7 @@
     display: grid;
     grid-template-areas: "head" "stage" "dock";
     grid-template-columns: minmax(0, 1fr);
-    /* the collage takes what the dock leaves: the tab bar at rest, a fixed-height sheet while a tool is open */
+    /* the collage takes what the dock leaves: the row of the floating button at rest, a fixed-height sheet while a tool is open */
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--space-8);
     padding-top: var(--space-8);
@@ -325,6 +327,17 @@
     background: var(--card);
     box-shadow: var(--shadow-sheet);
   }
+  /* Phones at rest: the floating button keeps its own row, so it never covers the collage. */
+  .rest {
+    grid-area: dock;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-bottom: max(var(--space-16), env(safe-area-inset-bottom, 0px));
+  }
+  .rest:has(.dock) {
+    padding-bottom: 0;
+  }
   /* One height for every tool and step, so the collage does not resize while you move between steps. */
   .dock.open {
     height: min(42dvh, 320px);
@@ -361,7 +374,7 @@
     display: grid;
     gap: var(--space-16);
     justify-items: center;
-    padding: var(--space-20) var(--gutter-r) var(--space-12) var(--gutter-l);
+    padding: var(--space-20) var(--gutter-r) calc(var(--space-12) + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
   }
   .start > div:first-child {
     justify-self: stretch;
@@ -422,8 +435,8 @@
     position: fixed;
     left: var(--space-16);
     right: var(--space-16);
-    /* space-16 above the 60px tab bar */
-    bottom: calc(60px + var(--space-16) + env(safe-area-inset-bottom, 0px));
+    /* above the row of the floating button */
+    bottom: calc(72px + var(--space-16) + env(safe-area-inset-bottom, 0px));
     z-index: 30;
     margin: 0 auto;
     max-width: 420px;
