@@ -2,7 +2,7 @@
   import type { Doc, ImgRef, Item } from "./types";
   import { assets } from "./assets";
   import { editorProvider } from "./export";
-  import { frameFit, gridGeometry, hitItem, inRect, itemBox, renderDoc, roundRect, toLocal, unit, type Divider } from "./render";
+  import { clamp, frameFit, gridGeometry, MAX_ZOOM, MIN_ZOOM, hitItem, inRect, itemBox, renderDoc, roundRect, toLocal, unit, type Divider } from "./render";
   import { commit, doc, importFiles, select, selectedItem, selectedRef, ui } from "./store.svelte";
 
   let wrap = $state<HTMLDivElement>();
@@ -156,9 +156,9 @@
     const r = (-g.rot * Math.PI) / 180;
     const lx = dx * Math.cos(r) - dy * Math.sin(r);
     const ly = dx * Math.sin(r) + dy * Math.cos(r);
-    const { ex, ey } = frameFit(a.w, a.h, g.ref, g.fw, g.fh);
-    if (ex > 0.5) g.ref.px = Math.max(-1, Math.min(1, g.ref.px + (lx * 2) / ex));
-    if (ey > 0.5) g.ref.py = Math.max(-1, Math.min(1, g.ref.py + (ly * 2) / ey));
+    const { maxX, maxY } = frameFit(a.w, a.h, g.ref, g.fw, g.fh);
+    g.ref.px = clamp(clamp(g.ref.px, maxX) + lx / g.fw, maxX);
+    g.ref.py = clamp(clamp(g.ref.py, maxY) + ly / g.fh, maxY);
   }
 
   function down(e: PointerEvent) {
@@ -247,7 +247,7 @@
       a0: Math.atan2(b.y - a.y, b.x - a.x),
       ref,
       it: freeItem,
-      base: freeItem ? [...sizes(freeItem), freeItem.rot] : [ref?.zoom ?? 1],
+      base: freeItem ? [...sizes(freeItem), freeItem.rot] : [ref?.zoom ?? 1, ref?.rot ?? 0],
     };
     moved = true;
   }
@@ -265,7 +265,14 @@
       if (g.it) {
         scaleItem(g.it, g.base, f);
         g.it.rot = g.base[g.base.length - 1] + ((Math.atan2(b.y - a.y, b.x - a.x) - g.a0) * 180) / Math.PI;
-      } else if (g.ref) g.ref.zoom = Math.max(1, Math.min(5, g.base[0] * f));
+      } else if (g.ref) {
+        g.ref.zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, g.base[0] * f));
+        // a twist turns the photo once it passes 10 degrees, so a plain pinch keeps the angle
+        let turn = ((Math.atan2(b.y - a.y, b.x - a.x) - g.a0) * 180) / Math.PI;
+        turn = ((((turn + 180) % 360) + 360) % 360) - 180;
+        const past = Math.abs(turn) - 10;
+        if (past > 0) g.ref.rot = ((((g.base[1] + Math.sign(turn) * past + 180) % 360) + 360) % 360) - 180;
+      }
       return;
     }
     const dx = p.x - last.x;
@@ -346,7 +353,7 @@
       const ref = selectedRef();
       const f = Math.exp(-e.deltaY * 0.0015);
       if (it && !(it.kind === "image" && (it.fixed || ui.crop))) scaleItem(it, sizes(it), f);
-      else if (ref) ref.zoom = Math.max(1, Math.min(5, ref.zoom * f));
+      else if (ref) ref.zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, ref.zoom * f));
       else return;
       e.preventDefault();
       clearTimeout(wheelTimer);
@@ -360,7 +367,7 @@
     if (ui.tab === "draw") return "Draw with one finger or the mouse";
     const s = ui.sel;
     if (!s) return doc.mode === "grid" ? "Tap a cell to edit. Drag to swap or resize." : "Tap a layer to select it";
-    if (s.type === "cell") return selectedRef() ? "Drag to reposition. Pinch to zoom." : "Pick a photo from the tray";
+    if (s.type === "cell") return selectedRef() ? "Drag to move. Pinch to zoom, twist to turn." : "Pick a photo from the tray";
     const it = selectedItem();
     if (it?.kind === "image" && (it.fixed || ui.crop)) return "Drag the photo inside its frame";
     return "Drag to move. Handles resize and rotate.";

@@ -11,6 +11,8 @@ Served at `/tagpi/` on the artifactory-apps Netlify site.
 - HEIC photos are converted in the browser with `heic2any`.
 - Export saves through a download link, and through the system share sheet where the browser can share files.
 - On phones the tools (Photos, Layout, Text, Stickers, Draw) open from a floating button at the bottom left; wide screens keep the tab bar in the side dock.
+- A photo in a cell or frame moves freely on both axes, zooms from 0.2× to 5× (below 1× the background shows around it) and turns to any angle. Drafts saved with the earlier pan model are rewritten on load (`upgradePans` in `src/lib/store.svelte.ts`).
+- The browser's back button opens a "Leave tagpi?" question instead of leaving at once (`src/lib/ui/ExitGuard.svelte`).
 - The header has a home button that links to `/`, the landing page of the site.
 - `src/kala/` holds the KALA design-system tokens and component classes the interface uses.
 

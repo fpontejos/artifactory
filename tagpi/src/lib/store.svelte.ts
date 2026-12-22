@@ -8,7 +8,7 @@ export type Tab = "layout" | "canvas" | "photo" | "text" | "stickers" | "draw";
 
 function blankDoc(): Doc {
   return {
-    v: 1,
+    v: 2,
     w: 1600,
     h: 2000,
     ratio: "4:5",
@@ -299,7 +299,7 @@ export function setMode(mode: "grid" | "free") {
       if (!ref) return;
       const r = cells[i];
       const a = assets.get(ref.asset);
-      const it = newImageItem({ ...ref, adj: { ...ref.adj }, px: 0, py: 0, zoom: 1 }, a ? (ref.rot % 180 ? a.h / a.w : a.w / a.h) : 1);
+      const it = newImageItem({ ...ref, adj: { ...ref.adj }, px: 0, py: 0, zoom: 1 }, a ? (Math.abs(ref.rot % 180) === 90 ? a.h / a.w : a.w / a.h) : 1);
       const fit = Math.min((r.w * 0.86) / it.w, (r.h * 0.86) / it.h);
       it.w *= fit;
       it.h *= fit;
@@ -429,14 +429,39 @@ async function exampleProject() {
   ];
 }
 
+/**
+ * Drafts saved before photos could move freely stored the pan as a share of the photo's
+ * overhang, and quarter turns as 0 to 270. Rewrites both so every photo stays where it was.
+ */
+function upgradePans(d: Doc) {
+  const fix = (ref: ImgRef | null, w: number, h: number) => {
+    if (!ref) return;
+    const a = assets.get(ref.asset);
+    const turned = ref.rot % 180 !== 0;
+    if (a && w > 0 && h > 0) {
+      const ew = turned ? a.h : a.w;
+      const eh = turned ? a.w : a.h;
+      const scale = Math.max(w / ew, h / eh) * ref.zoom;
+      ref.px = (ref.px * (ew * scale - w)) / 2 / w;
+      ref.py = (ref.py * (eh * scale - h)) / 2 / h;
+    } else ref.px = ref.py = 0;
+    if (ref.rot > 180) ref.rot -= 360;
+  };
+  const { cells } = gridGeometry(d);
+  d.grid.slots.forEach((ref, i) => cells[i] && fix(ref, cells[i].w, cells[i].h));
+  for (const it of d.items) if (it.kind === "image") fix(it.img, it.w, it.h);
+  d.v = 2;
+}
+
 export async function init() {
   await loadStoredAssets();
   const draft = await loadDraft();
   let loaded = false;
   if (draft) {
     try {
-      const parsed = JSON.parse(draft) as Doc;
-      if (parsed.v === 1) {
+      const parsed = JSON.parse(draft) as Doc | (Omit<Doc, "v"> & { v: 1 });
+      if (parsed.v === 1) upgradePans(parsed as unknown as Doc);
+      if (parsed.v === 2) {
         Object.assign(doc, parsed);
         loaded = true;
       }

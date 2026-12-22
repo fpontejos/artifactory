@@ -1,5 +1,6 @@
 <script lang="ts">
   import { FILTERS } from "../pixels";
+  import { MAX_ZOOM, MIN_ZOOM } from "../render";
   import { neutralAdjust } from "../types";
   import { clearSelectedPhoto, commit, doc, picker, selectedItem, selectedRef, ui } from "../store.svelte";
   import Range from "./Range.svelte";
@@ -16,7 +17,8 @@
 
   function turn() {
     if (!ref) return;
-    ref.rot = (ref.rot + 90) % 360;
+    const r = ref.rot + 90;
+    ref.rot = r > 180 ? r - 360 : r;
     commit();
   }
   function flip(axis: "flipH" | "flipV") {
@@ -75,7 +77,8 @@
         <button class="ka-button ka-button--outline type-body" type="button" onclick={clearSelectedPhoto}>Remove</button>
       {/if}
     </div>
-    <Range id="photo-zoom" label="Zoom" bind:value={ref.zoom} min={1} max={5} show={(v) => v.toFixed(2) + "×"} />
+    <Range id="photo-zoom" label="Zoom" bind:value={ref.zoom} min={MIN_ZOOM} max={MAX_ZOOM} show={(v) => v.toFixed(2) + "×"} />
+    <Range id="photo-turn" label="Turn" bind:value={ref.rot} min={-180} max={180} step={1} show={(v) => Math.round(v) + "°"} />
   </div>
 {/if}
 

@@ -64,19 +64,31 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
 
 /** Draws a photo into a w x h frame centred on the origin, with its pan, zoom, rotation and flips. */
 export function drawImageInFrame(ctx: CanvasRenderingContext2D, s: Src, ref: ImgRef, w: number, h: number) {
-  const { ex, ey, scale } = frameFit(s.w, s.h, ref, w, h);
-  ctx.translate((ref.px * ex) / 2, (ref.py * ey) / 2);
+  const { scale, maxX, maxY } = frameFit(s.w, s.h, ref, w, h);
+  ctx.translate(clamp(ref.px, maxX) * w, clamp(ref.py, maxY) * h);
   ctx.rotate((ref.rot * Math.PI) / 180);
   ctx.scale(ref.flipH ? -1 : 1, ref.flipV ? -1 : 1);
   ctx.drawImage(s.src, (-s.w * scale) / 2, (-s.h * scale) / 2, s.w * scale, s.h * scale);
 }
 
+export const MIN_ZOOM = 0.2;
+export const MAX_ZOOM = 5;
+export const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
+
+/**
+ * Size of a photo in a w x h frame. At zoom 1 the photo, turned by its angle, just covers the
+ * frame. maxX and maxY bound the pan (in frame widths and heights) so that part of the photo
+ * always stays inside the frame.
+ */
 export function frameFit(iw: number, ih: number, ref: ImgRef, w: number, h: number) {
-  const turned = ref.rot % 180 !== 0;
-  const ew = turned ? ih : iw;
-  const eh = turned ? iw : ih;
-  const scale = Math.max(w / ew, h / eh) * ref.zoom;
-  return { scale, ex: ew * scale - w, ey: eh * scale - h };
+  const a = (ref.rot * Math.PI) / 180;
+  const c = Math.abs(Math.cos(a));
+  const s = Math.abs(Math.sin(a));
+  const scale = Math.max((w * c + h * s) / iw, (w * s + h * c) / ih) * ref.zoom;
+  // the box the turned photo occupies
+  const bw = (iw * c + ih * s) * scale;
+  const bh = (iw * s + ih * c) * scale;
+  return { scale, maxX: (0.7 * (w + bw)) / 2 / w, maxY: (0.7 * (h + bh)) / 2 / h };
 }
 
 function drawCover(ctx: CanvasRenderingContext2D, s: Src, w: number, h: number) {
