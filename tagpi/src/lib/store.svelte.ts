@@ -176,7 +176,7 @@ export function applyLayout(l: Layout) {
 }
 
 export function setCellCount(n: number) {
-  n = Math.min(25, Math.max(2, n));
+  n = Math.min(25, Math.max(1, n));
   if (n !== doc.grid.slots.length) applyLayout(layoutsFor(n)[0]);
 }
 
