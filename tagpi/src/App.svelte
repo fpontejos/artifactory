@@ -1,6 +1,6 @@
 <script lang="ts">
   import logo from "./assets/logo.png";
-  import SquareArrowDownEnter from "@lucide/svelte/icons/square-arrow-down-enter";
+  import ImageDown from "@lucide/svelte/icons/image-down";
   import SquareCheck from "@lucide/svelte/icons/square-check";
   import { FONTS } from "./lib/catalog";
   import { closeTool, doc, importFiles, init, openTool, picker, redo, removeSelected, select, selectedItem, selectedRef, ui, undo, type Tab } from "./lib/store.svelte";
@@ -134,7 +134,7 @@
       <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3" /></svg>
     </button>
     <button class={["ka-button type-button", blank && "ka-button--secondary", !wide && "ka-button--icon"]} type="button" aria-label="Export" title="Export" disabled={blank} onclick={() => (ui.exportOpen = true)}>
-      <SquareArrowDownEnter class="ka-icon" aria-hidden="true" />{#if wide}Export{/if}
+      <ImageDown class="ka-icon" aria-hidden="true" />{#if wide}Export{/if}
     </button>
   </header>
 
