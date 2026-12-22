@@ -1,4 +1,6 @@
 <script lang="ts">
+  import LayoutGridPlus from "@lucide/svelte/icons/layout-grid-plus";
+
   // Shown only where the app can be added to the home screen and is not already running from it.
   // Chrome and Edge hand over an install prompt; iOS has no prompt, so the steps are spelled out.
   type InstallPrompt = Event & { prompt(): Promise<unknown>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -37,7 +39,7 @@
 
 {#if !installed && (prompt || ios)}
   <button class="ka-button ka-button--secondary ka-button--icon" type="button" aria-label="Install app" title="Install app" onclick={install}>
-    <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" /></svg>
+    <LayoutGridPlus class="ka-icon" aria-hidden="true" />
   </button>
 {/if}
 
