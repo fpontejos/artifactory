@@ -1,11 +1,11 @@
 <script lang="ts">
   import { RATIOS } from "../catalog";
-  import { commit, doc, picker, resize, startOver, ui } from "../store.svelte";
+  import { commit, doc, loadExample, picker, resize, startOver, ui } from "../store.svelte";
   import Range from "./Range.svelte";
 
   let cw = $state(0);
   let ch = $state(0);
-  let confirming = $state(false);
+  let confirming = $state<"" | "blank" | "example">("");
   $effect(() => {
     cw = doc.w;
     ch = doc.h;
@@ -93,12 +93,17 @@
 <div class="group">
   <p class="cap type-label">Project</p>
   <div class="row">
-    {#if confirming}
+    {#if confirming === "blank"}
       <span class="note type-caption" style="flex-basis:100%">Remove all photos and layers?</span>
-      <button class="ka-button ka-button--destructive type-body" type="button" onclick={() => ((confirming = false), startOver())}>Start over</button>
-      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = false)}>Keep it</button>
+      <button class="ka-button ka-button--destructive type-body" type="button" onclick={() => ((confirming = ""), startOver())}>Start over</button>
+      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = "")}>Keep it</button>
+    {:else if confirming === "example"}
+      <span class="note type-caption" style="flex-basis:100%">Replace all photos and layers with the example collage and its sample photos?</span>
+      <button class="ka-button ka-button--destructive type-body" type="button" onclick={() => ((confirming = ""), loadExample())}>Reset to example</button>
+      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = "")}>Keep it</button>
     {:else}
-      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = true)}>Start a blank project</button>
+      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = "blank")}>Start a blank project</button>
+      <button class="ka-button ka-button--outline type-body" type="button" onclick={() => (confirming = "example")}>Reset to example</button>
     {/if}
   </div>
 </div>

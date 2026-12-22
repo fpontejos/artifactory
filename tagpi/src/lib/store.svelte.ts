@@ -480,13 +480,26 @@ export async function init() {
   }
 }
 
-export function startOver() {
+function clearProject() {
   Object.assign(doc, blankDoc());
   for (const a of [...assets.values()]) removeAsset(a.id);
-  syncAssets();
   ui.sel = null;
+  ui.crop = false;
   ui.tab = "layout";
   ui.open = false;
+}
+
+export function startOver() {
+  clearProject();
+  syncAssets();
+  commit();
+}
+
+/** Replaces the project with the example collage and its four sample photos. */
+export async function loadExample() {
+  clearProject();
+  await exampleProject();
+  syncAssets();
   commit();
 }
 
