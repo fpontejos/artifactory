@@ -1,27 +1,89 @@
 <script lang="ts">
-  // The back button asks before it leaves the app. A marker entry sits on top of the history;
-  // going back pops it, which opens the question. "Stay" puts the marker back, "Leave" goes on.
-  // Browsers skip history entries added before the page was touched, so the marker is added on
-  // the first touch or key press.
-  let asking = $state(false);
-  let armed = false;
-  let leaving = false;
+  import { closeTool, ui, type Tab } from "../store.svelte";
 
-  function arm() {
-    if (armed || leaving || asking) return;
-    history.pushState({ tagpi: "guard" }, "");
-    armed = true;
+  // The back button walks back through the screens that were opened: the tool, its step and the
+  // export sheet. Each screen is a history entry; going back restores the one before it, and
+  // returning to a screen already in the trail goes back to its entry instead of adding one.
+  // Under the first screen is the entry the page was opened with: reaching it asks before leaving.
+  // Browsers skip history entries added before the page was touched, so the trail starts on the
+  // first touch or key press.
+  type Snap = { tab: Tab; open: boolean; step: string | undefined; exportOpen: boolean };
+  type Entry = { tagpi: true; i: number; snap: Snap };
+
+  const wideQuery = window.matchMedia?.("(min-width: 900px)");
+  const tool = (tab: Tab): Tab => (tab === "canvas" ? "layout" : tab);
+
+  function snapshot(): Snap {
+    return { tab: ui.tab, open: ui.open, step: ui.step[tool(ui.tab)], exportOpen: ui.exportOpen };
+  }
+  // Wide screens show a whole tool at once, so a screen there is the tab. On phones it is the
+  // open tool and step, and every closed state is the same screen.
+  function keyOf(s: Snap) {
+    const screen = wideQuery?.matches ? s.tab : s.open ? `${tool(s.tab)}/${s.step ?? ""}` : "rest";
+    return s.exportOpen ? screen + "+export" : screen;
   }
 
-  function back() {
-    if (leaving) return;
-    armed = false;
-    asking = true;
+  let asking = $state(false);
+  let leaving = false;
+  // keys of the entries in the trail (null: left over from before a reload), and where we are in it
+  let trail: (string | null)[] = [];
+  let cur = -1;
+
+  const kept = history.state as Entry | null;
+  if (kept?.tagpi) {
+    trail = Array(kept.i + 1).fill(null);
+    cur = kept.i;
+    trail[cur] = keyOf(snapshot());
+  }
+
+  function push() {
+    const snap = snapshot();
+    trail.length = cur + 1;
+    trail.push(keyOf(snap));
+    cur++;
+    history.pushState({ tagpi: true, i: cur, snap } satisfies Entry, "");
+  }
+
+  function arm() {
+    if (cur < 0 && !leaving && !asking) push();
+  }
+
+  // A screen change made in the app: add an entry, or step back to the entry it returns to.
+  $effect(() => {
+    const key = keyOf(snapshot());
+    if (cur < 0 || key === trail[cur]) return;
+    const at = trail.lastIndexOf(key, cur);
+    if (at >= 0) {
+      const steps = at - cur;
+      cur = at;
+      history.go(steps);
+    } else push();
+  });
+
+  function restore(s: Snap) {
+    if (ui.open && !s.open) closeTool();
+    ui.tab = s.tab;
+    if (s.step) ui.step[tool(s.tab)] = s.step;
+    ui.open = s.open;
+    ui.exportOpen = s.exportOpen;
+  }
+
+  function popped(e: PopStateEvent) {
+    const entry = e.state as Entry | null;
+    if (entry?.tagpi) {
+      cur = entry.i;
+      trail[cur] = keyOf(entry.snap);
+      restore(entry.snap);
+    } else if (!leaving) {
+      trail = [];
+      cur = -1;
+      asking = true;
+    }
   }
 
   function stay() {
     asking = false;
-    arm();
+    push();
   }
 
   function leave() {
@@ -36,7 +98,7 @@
   }
 </script>
 
-<svelte:window onpointerdowncapture={arm} onkeydowncapture={arm} onpopstate={back} />
+<svelte:window onpointerdowncapture={arm} onkeydowncapture={arm} onpopstate={popped} />
 
 {#if asking}
   <div class="veil" role="presentation" onclick={(e) => e.target === e.currentTarget && stay()}>
