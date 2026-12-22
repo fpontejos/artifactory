@@ -10,5 +10,11 @@
     "title": "Swipe TBR",
     "description": "A book club answers which books from its shared to-be-read pool it is up for, and the pool is ranked by the answers. Opens with sample data unless you have a club link.",
     "tags": ["Book club", "Google Sheets"]
+  },
+  {
+    "slug": "tagpi",
+    "title": "tagpi",
+    "description": "Arrange up to 25 photos in a grid, a freestyle canvas or a template, add text, stickers and brush strokes, and export a high-resolution JPEG or PNG. Photos stay in the browser.",
+    "tags": ["Photo collage", "Works offline"]
   }
 ]
