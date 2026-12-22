@@ -300,6 +300,7 @@
     display: flex;
     align-items: center;
     flex: none;
+    padding: 0 var(--space-8);
   }
   .saved :global(.ka-icon) {
     width: 18px;
