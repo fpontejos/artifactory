@@ -1,4 +1,5 @@
 <script lang="ts">
+  import logo from "./assets/logo.png";
   import SquareArrowDownEnter from "@lucide/svelte/icons/square-arrow-down-enter";
   import SquareCheck from "@lucide/svelte/icons/square-check";
   import { FONTS } from "./lib/catalog";
@@ -113,7 +114,7 @@
 <div class="shell">
   <header>
     <a class="ka-button ka-button--ghost ka-button--icon" href="/" aria-label="Back to all apps" title="Back to all apps">
-      <svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" /></svg>
+      <img class="logo" src={logo} alt="" width="32" height="32" />
     </a>
     <h1 class="type-display-sm">tagpi</h1>
     <p class="status">
@@ -277,6 +278,11 @@
     header {
       gap: var(--space-4);
     }
+  }
+  .logo {
+    display: block;
+    width: 32px;
+    height: 32px;
   }
   h1 {
     margin: 0;
