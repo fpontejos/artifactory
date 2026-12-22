@@ -119,7 +119,7 @@
     <h1 class="type-display-sm">tagpi</h1>
     <p class="status">
       {#if ui.saved}
-        <span class="ka-badge ka-badge--outline saved" role="img" aria-label="Saved" title="Saved">
+        <span class="saved" role="img" aria-label="Saved" title="Saved">
           <SquareCheck class="ka-icon" aria-hidden="true" />
         </span>
       {:else}
@@ -297,7 +297,8 @@
     white-space: nowrap;
   }
   .saved {
-    padding: 0 var(--space-8);
+    display: flex;
+    align-items: center;
     flex: none;
   }
   .saved :global(.ka-icon) {
