@@ -1,0 +1,142 @@
+<script lang="ts" generics="T extends string">
+  import Plus from "@lucide/svelte/icons/plus";
+
+  // Phones: one floating button at the bottom left opens the tools as a stack above it.
+  // Each entry is [id, name, icon path on a 24px grid]; the first sits nearest the button.
+  let { tools, onpick }: { tools: [T, string, string][]; onpick: (id: T) => void } = $props();
+
+  let open = $state(false);
+  let root = $state<HTMLDivElement>();
+
+  function pick(id: T) {
+    open = false;
+    onpick(id);
+  }
+
+  function keys(e: KeyboardEvent) {
+    if (!open || e.key !== "Escape") return;
+    e.stopPropagation();
+    open = false;
+    root?.querySelector<HTMLButtonElement>(".main")?.focus();
+  }
+</script>
+
+<svelte:window onkeydowncapture={keys} />
+
+{#if open}<div class="scrim" role="presentation" onclick={() => (open = false)}></div>{/if}
+
+<div class="fab" bind:this={root}>
+  {#if open}
+    <ul id="fab-tools" class="actions" aria-label="Tools">
+      {#each tools as [id, name, icon], i (id)}
+        <li style:--i={i}>
+          <button class="action type-label" type="button" onclick={() => pick(id)}>
+            <span class="disc"><svg class="ka-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg></span>
+            <span class="name">{name}</span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+  <button class="main" type="button" aria-label={open ? "Close tools" : "Tools"} aria-expanded={open} aria-controls="fab-tools" onclick={() => (open = !open)}>
+    <Plus class="ka-icon" aria-hidden="true" />
+  </button>
+</div>
+
+<style>
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 14;
+    background: color-mix(in srgb, var(--foreground) 35%, transparent);
+  }
+  .fab {
+    position: relative;
+    z-index: 15;
+    width: 56px;
+    height: 56px;
+  }
+  .main {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+  }
+  .main :global(.ka-icon) {
+    width: 26px;
+    height: 26px;
+    transition: transform 0.18s ease;
+  }
+  .main[aria-expanded="true"] :global(.ka-icon) {
+    transform: rotate(45deg);
+  }
+  .main:focus-visible,
+  .action:focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 2px;
+  }
+  .actions {
+    position: absolute;
+    left: 6px;
+    bottom: calc(100% + var(--space-12));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-12);
+  }
+  li {
+    animation: rise 0.18s ease backwards;
+    animation-delay: calc(var(--i) * 25ms);
+  }
+  .action {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+  }
+  .disc {
+    width: var(--target);
+    height: var(--target);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: var(--shadow-md);
+  }
+  .name {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    box-shadow: var(--shadow-md);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li {
+      animation: none;
+    }
+    .main :global(.ka-icon) {
+      transition: none;
+    }
+  }
+</style>
